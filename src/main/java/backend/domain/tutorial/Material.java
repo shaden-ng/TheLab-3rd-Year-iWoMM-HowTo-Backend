@@ -16,9 +16,4 @@ public class Material {
         this.item = item;
         this.amount = amount;
     }
-
-    //def constructer
-
-    public Material() {
-    }
 }
