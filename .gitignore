@@ -35,3 +35,9 @@ out/
 
 ### VS Code ###
 .vscode/
+
+### Infrastructure
+./infra/idp_mysql_data
+./infra/keycloak
+./infra/postgresql
+
