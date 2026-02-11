@@ -9,6 +9,7 @@ public class Material {
     private String item;
     private String url;
     private int amount;
+    MaterialId materialId;
 
     public Material(String url, String item, int amount) {
         this.url = url;

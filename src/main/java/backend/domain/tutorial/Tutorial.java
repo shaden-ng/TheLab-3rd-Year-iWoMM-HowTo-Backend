@@ -26,4 +26,10 @@ public class Tutorial {
 
     public Tutorial() {
     }
+
+    public List<Material> addMaterial(Material material) {
+        this.materials.add(material);
+        return materials;
+    }
+
 }
