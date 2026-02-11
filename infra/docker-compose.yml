@@ -1,4 +1,4 @@
-name: backend
+name: HowToBackend
 
 services:
   app_postgres:
