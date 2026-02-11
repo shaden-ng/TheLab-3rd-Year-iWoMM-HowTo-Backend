@@ -1,4 +1,7 @@
 package backend.domain.user;
 
-public record UserId() {
+import java.util.UUID;
+
+public record UserId(UUID id) {
+
 }

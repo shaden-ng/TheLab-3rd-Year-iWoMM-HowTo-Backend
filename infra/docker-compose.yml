@@ -49,7 +49,7 @@ services:
     networks:
       - kc
     volumes:
-      - ./keycloak/import/smoke-realm-export.json:/opt/keycloak/data/import/smoke-realm-export.json
+      - ./keycloak/import/howto-realm-export.json:/opt/keycloak/data/import/howto-realm-export.json
       - ./keycloak/export:/tmp/export
       - ./keycloak/themes:/opt/keycloak/themes
 

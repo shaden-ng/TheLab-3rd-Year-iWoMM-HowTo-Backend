@@ -38,5 +38,5 @@ out/
 
 ### Infrastructure
 /infra/idp_mysql_data/
-/infra/keycloak/
+/infra/keycloak/export
 /infra/postgresql/

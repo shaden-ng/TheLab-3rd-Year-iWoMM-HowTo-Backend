@@ -1,4 +1,7 @@
 package backend.domain.tutorial;
 
-public record TutorialId() {
+import java.util.UUID;
+
+public record TutorialId(UUID id) {
+
 }
