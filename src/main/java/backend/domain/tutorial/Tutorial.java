@@ -1,8 +1,8 @@
 package backend.domain.tutorial;
 
+import backend.domain.user.Admin;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.List;
@@ -16,10 +16,14 @@ public class Tutorial {
     private String videoUrl;
     private Theme theme;
     private List<Material> materials;
+    private Admin approvedBy;
 
     public List<Material> addMaterial(Material material) {
         this.materials.add(material);
         return materials;
     }
 
+    public boolean isApproved(){
+        return this.approvedBy != null;
+    }
 }
