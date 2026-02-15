@@ -9,4 +9,3 @@ public class RegularUser extends Role {
 
     }
 }
-//todo DONT FORGET TO EXPORT REALM
