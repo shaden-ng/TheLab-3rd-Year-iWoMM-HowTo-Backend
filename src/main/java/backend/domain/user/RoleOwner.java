@@ -1,8 +1,11 @@
 package backend.domain.user;
 
+import org.jmolecules.ddd.annotation.Entity;
+
 import java.util.ArrayList;
 import java.util.List;
 
+@Entity
 public class RoleOwner {
 
     private List<Role> roles = new ArrayList<>();

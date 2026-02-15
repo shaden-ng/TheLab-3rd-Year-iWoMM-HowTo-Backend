@@ -1,7 +1,8 @@
-package backend.domain.user;
+package backend.domain.user.roles;
 
 import backend.domain.tutorial.Material;
 import backend.domain.tutorial.Theme;
+import backend.domain.user.Role;
 import backend.domain.video.Video;
 
 import java.util.List;

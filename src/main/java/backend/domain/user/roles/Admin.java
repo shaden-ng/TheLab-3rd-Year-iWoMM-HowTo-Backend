@@ -1,6 +1,7 @@
-package backend.domain.user;
+package backend.domain.user.roles;
 
 import backend.domain.tutorial.Tutorial;
+import backend.domain.user.Role;
 
 public class Admin extends Role {
 

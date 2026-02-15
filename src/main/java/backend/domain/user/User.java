@@ -1,15 +1,16 @@
 package backend.domain.user;
 
-import backend.domain.video.Playback;
+import backend.domain.video.PlaybackId;
+import org.jmolecules.ddd.annotation.AggregateRoot;
 
-import java.util.ArrayList;
 import java.util.List;
 
+@AggregateRoot
 public class User extends RoleOwner {
     private UserId id;
     private String username;
     private String email;
 
-    private List<Playback> playbacks;
+    private List<PlaybackId> playbacks;
 
 }

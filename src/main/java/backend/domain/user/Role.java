@@ -1,7 +1,9 @@
 package backend.domain.user;
 
 import lombok.Getter;
+import org.jmolecules.ddd.annotation.Entity;
 
+@Entity
 @Getter
 public abstract class Role {
 

@@ -1,15 +1,17 @@
 package backend.domain.tutorial;
 
-import backend.domain.user.Admin;
+import backend.domain.user.roles.Admin;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
+import org.jmolecules.ddd.annotation.AggregateRoot;
 
 import java.util.List;
 
 @Getter
 @Setter
 @AllArgsConstructor
+@AggregateRoot
 public class Tutorial {
     private String title;
     private String description;
