@@ -5,17 +5,14 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
+import org.jmolecules.ddd.annotation.ValueObject;
 
-import java.util.UUID;
-
-@Entity
+@ValueObject
 @Table(name = "materials")
 @NoArgsConstructor
 @AllArgsConstructor
 public class MaterialJpaEntity  {
-    @Id
-    private UUID materialId;
     private String item;
     private String url;
-    private int amount;
+    private double amount;
 }
