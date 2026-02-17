@@ -12,7 +12,7 @@ public class Material {
     private String url;
     private double amount;
 
-    public Material(String url, String item, int amount) {
+    public Material(String url, String item, double amount) {
         this.url = url;
         this.item = item;
         this.amount = amount;

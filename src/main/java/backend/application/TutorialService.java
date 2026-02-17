@@ -11,7 +11,11 @@ import java.util.List;
 @Transactional
 public class TutorialService {
 
-    private TutorialRepository dbTutorialRepository;
+    private final TutorialRepository dbTutorialRepository;
+
+    public TutorialService(TutorialRepository dbTutorialRepository) {
+        this.dbTutorialRepository = dbTutorialRepository;
+    }
 
     public List<Tutorial> searchTutorials(String tutorialName) {
         return dbTutorialRepository.searchTutorials(tutorialName);

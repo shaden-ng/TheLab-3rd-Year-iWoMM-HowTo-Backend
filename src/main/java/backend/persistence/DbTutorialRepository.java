@@ -2,6 +2,7 @@ package backend.persistence;
 
 import backend.domain.tutorial.Tutorial;
 import backend.domain.tutorial.TutorialRepository;
+import backend.persistence.tutorial.JpaTutorialEntity;
 import backend.persistence.tutorial.JpaTutorialRepository;
 import org.springframework.stereotype.Repository;
 
@@ -18,6 +19,9 @@ public class DbTutorialRepository implements TutorialRepository {
 
     @Override
     public List<Tutorial> searchTutorials(String tutorialName) {
-        return jpaTutorialRepository.findAllByTitle(tutorialName);
+        return jpaTutorialRepository.findAllByTitle(tutorialName)
+                .stream()
+                .map(JpaTutorialEntity::toDomain)
+                .toList();
     }
 }
