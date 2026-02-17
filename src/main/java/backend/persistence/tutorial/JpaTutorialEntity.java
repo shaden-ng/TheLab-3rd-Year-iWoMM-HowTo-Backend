@@ -1,6 +1,7 @@
-package backend.persistence;
+package backend.persistence.tutorial;
 
 import backend.domain.tutorial.Theme;
+import backend.persistence.MaterialJpaEntity;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
@@ -12,7 +13,7 @@ import java.util.UUID;
 @Table(name = "tutorials")
 @NoArgsConstructor
 @AllArgsConstructor
-public class TutorialJpaEntity {
+public class JpaTutorialEntity {
     @Id
     private UUID tutorialId;
     private String title;
@@ -22,6 +23,6 @@ public class TutorialJpaEntity {
     @Enumerated(value = EnumType.STRING)
     private Theme theme;
 
-    @OneToMany
+    @ElementCollection(fetch = FetchType.EAGER)
     private List<MaterialJpaEntity> materials;
 }

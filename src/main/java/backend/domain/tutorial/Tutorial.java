@@ -14,6 +14,7 @@ import java.util.List;
 @AllArgsConstructor
 @AggregateRoot
 public class Tutorial {
+    private TutorialId id;
     private String title;
     private String description;
     private String videoUrl;
