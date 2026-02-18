@@ -10,7 +10,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/tutorials")
 public class TutorialController {
-    private TutorialService tutorialService;
+    private final TutorialService tutorialService;
 
     public TutorialController(TutorialService tutorialService) {
         this.tutorialService = tutorialService;
