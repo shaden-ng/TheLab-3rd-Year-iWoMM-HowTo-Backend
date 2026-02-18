@@ -8,5 +8,5 @@ import java.util.UUID;
 
 @Repository
 public interface JpaTutorialRepository extends JpaRepository<JpaTutorialEntity, UUID> {
-    List<JpaTutorialEntity> findAllByTitle(String tutorialName);
+    List<JpaTutorialEntity> findByTitleContainingIgnoreCase(String title);
 }

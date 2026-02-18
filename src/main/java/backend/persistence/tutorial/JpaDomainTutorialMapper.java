@@ -39,8 +39,4 @@ public class JpaDomainTutorialMapper {
                 adminRole
         );
     }
-
-    public JpaTutorialEntity toEntity(Tutorial tutorial) {
-        return JpaTutorialEntity.fromDomain(tutorial);
-    }
 }

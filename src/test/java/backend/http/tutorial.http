@@ -10,11 +10,7 @@ grant_type=password&client_id=howto-app&username=test&password=test
 
 ### search tutorial
 
-POST http://localhost:8081/api/tutorials
+POST http://localhost:8080/api/tutorials/search?title=grasmaaier
 Content-Type: application/json
 Accept: application/json
 Authorization: Bearer {{token}}
-
-{
-  "tutorialName": "Hoe maak ik een grasmaaier schoon?"
-}

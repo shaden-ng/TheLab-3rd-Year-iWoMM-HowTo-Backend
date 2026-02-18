@@ -1,13 +1,9 @@
 package backend.api;
 
-import backend.api.dto.SearchTutorialRequest;
 import backend.api.dto.TutorialDto;
 import backend.application.TutorialService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -20,10 +16,10 @@ public class TutorialController {
         this.tutorialService = tutorialService;
     }
 
-    @PostMapping
-    public ResponseEntity<List<TutorialDto>> searchTutorials(@RequestBody SearchTutorialRequest searchTutorialRequest) {
+    @PostMapping("/search")
+    public ResponseEntity<List<TutorialDto>> searchTutorials(@RequestParam String title) {
 
-        List<TutorialDto> dtos = tutorialService.searchTutorials(searchTutorialRequest.tutorialName())
+        List<TutorialDto> dtos = tutorialService.searchTutorials(title)
                 .stream()
                 .map(TutorialDto::fromDomain)
                 .toList();

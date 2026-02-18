@@ -17,7 +17,7 @@ public class TutorialService {
         this.dbTutorialRepository = dbTutorialRepository;
     }
 
-    public List<Tutorial> searchTutorials(String tutorialName) {
-        return dbTutorialRepository.searchTutorials(tutorialName);
+    public List<Tutorial> searchTutorials(String title) {
+        return dbTutorialRepository.searchTutorials(title);
     }
 }

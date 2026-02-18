@@ -58,16 +58,4 @@ public class JpaTutorialEntity {
                 approvedByUsername
         );
     }
-
-//        public Tutorial toDomain() {
-//            return new Tutorial(
-//                    new TutorialId(tutorialId),
-//                    title,
-//                    description,
-//                    videoUrl,
-//                    theme,
-//                    materials.stream().map(JpaMaterialEntity::toDomain).toList(),
-//                    approvedBy
-//            );
-//        }
 }
