@@ -2,10 +2,10 @@ package backend.persistence.tutorial;
 
 import backend.domain.tutorial.Theme;
 import backend.domain.tutorial.Tutorial;
-import backend.domain.tutorial.TutorialId;
-import backend.domain.user.roles.Admin;
+import backend.domain.user.User;
 import backend.persistence.JpaMaterialEntity;
 import jakarta.persistence.*;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.jmolecules.ddd.annotation.AggregateRoot;
 
@@ -16,6 +16,7 @@ import java.util.UUID;
 @AggregateRoot
 @Table(name = "tutorials")
 @NoArgsConstructor
+@Getter
 public class JpaTutorialEntity {
     @Id
     private UUID tutorialId;
@@ -25,6 +26,7 @@ public class JpaTutorialEntity {
     @Enumerated(value = EnumType.STRING)
     private Theme theme;
     @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "tutorial_materials")
     private List<JpaMaterialEntity> materials;
     private String approvedBy;
 
@@ -39,6 +41,11 @@ public class JpaTutorialEntity {
     }
 
     public static JpaTutorialEntity fromDomain(Tutorial tutorial) {
+        String approvedByUsername = null;
+        if (tutorial.getApprovedBy() != null && tutorial.getApprovedBy().getOwner() instanceof User user) {
+            approvedByUsername = user.getUsername();
+        }
+
         return new JpaTutorialEntity(
                 tutorial.getId().id(),
                 tutorial.getTitle(),
@@ -48,19 +55,19 @@ public class JpaTutorialEntity {
                 tutorial.getMaterials().stream()
                         .map(JpaMaterialEntity::fromDomain)
                         .toList(),
-                tutorial.getApprovedBy().getUsername()
+                approvedByUsername
         );
     }
 
-    public Tutorial toDomain() {
-        return new Tutorial(
-                new TutorialId(tutorialId),
-                title,
-                description,
-                videoUrl,
-                theme,
-                materials.stream().map(JpaMaterialEntity::toDomain).toList(),
-                approvedBy != null ? new Admin(approvedBy) : null
-        );
-    }
+//        public Tutorial toDomain() {
+//            return new Tutorial(
+//                    new TutorialId(tutorialId),
+//                    title,
+//                    description,
+//                    videoUrl,
+//                    theme,
+//                    materials.stream().map(JpaMaterialEntity::toDomain).toList(),
+//                    approvedBy
+//            );
+//        }
 }

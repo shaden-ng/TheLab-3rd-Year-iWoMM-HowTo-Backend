@@ -12,7 +12,6 @@ import java.util.List;
 @Getter
 @Setter
 @AllArgsConstructor
-@AggregateRoot
 public class Tutorial {
     private TutorialId id;
     private String title;

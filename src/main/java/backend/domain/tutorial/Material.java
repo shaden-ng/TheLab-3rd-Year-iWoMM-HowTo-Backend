@@ -2,9 +2,7 @@ package backend.domain.tutorial;
 
 import lombok.Getter;
 import lombok.Setter;
-import org.jmolecules.ddd.annotation.ValueObject;
 
-@ValueObject
 @Getter
 @Setter
 public class Material {
