@@ -2,7 +2,6 @@ package backend.persistence.tutorial;
 
 import backend.domain.tutorial.Tutorial;
 import backend.domain.tutorial.TutorialId;
-import backend.domain.tutorial.TutorialRepository;
 import backend.domain.user.User;
 import backend.domain.user.UserRepository;
 import backend.domain.user.roles.Admin;

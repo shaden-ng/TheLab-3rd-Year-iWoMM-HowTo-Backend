@@ -5,7 +5,6 @@ import jakarta.persistence.ElementCollection;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
-import org.jmolecules.ddd.annotation.AggregateRoot;
 
 import java.util.List;
 
