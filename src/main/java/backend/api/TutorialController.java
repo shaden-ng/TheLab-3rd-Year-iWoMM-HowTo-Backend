@@ -16,7 +16,7 @@ public class TutorialController {
         this.tutorialService = tutorialService;
     }
 
-    @PostMapping("/search")
+    @GetMapping("/search")
     public ResponseEntity<List<TutorialDto>> searchTutorials(@RequestParam String title) {
 
         List<TutorialDto> dtos = tutorialService.searchTutorials(title)
