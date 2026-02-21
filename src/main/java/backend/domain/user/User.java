@@ -1,11 +1,12 @@
 package backend.domain.user;
 
 import backend.domain.video.PlaybackId;
-import org.jmolecules.ddd.annotation.AggregateRoot;
+import lombok.Getter;
 
 import java.util.List;
 
-@AggregateRoot
+//@AggregateRoot
+@Getter
 public class User extends RoleOwner {
     private UserId id;
     private String username;

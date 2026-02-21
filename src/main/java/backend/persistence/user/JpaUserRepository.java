@@ -1,0 +1,10 @@
+package backend.persistence.user;
+
+import backend.domain.user.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.UUID;
+
+public interface JpaUserRepository extends JpaRepository<JpaUserEntity, UUID> {
+    User findByUsername(String username);
+}

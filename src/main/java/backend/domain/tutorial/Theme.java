@@ -1,14 +1,11 @@
 package backend.domain.tutorial;
 
-import org.jmolecules.ddd.annotation.ValueObject;
-
-@ValueObject
 public enum Theme {
-    HOME,
-    GARDEN,
-    CREATIVITY,
-    CAR,
-    ELECTRICITY,
+    HUIS,
+    TUIN,
+    CREATIVITEIT,
+    AUTO,
+    ELEKTRICITEIT,
     PLUMBER,
-    OTHER
+    ANDERE
 }
