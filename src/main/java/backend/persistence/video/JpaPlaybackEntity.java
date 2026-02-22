@@ -1,6 +1,9 @@
 package backend.persistence.video;
 
 import backend.domain.video.Playback;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import org.jmolecules.ddd.annotation.AggregateRoot;
@@ -12,7 +15,10 @@ import java.util.UUID;
 @AggregateRoot
 @NoArgsConstructor
 @AllArgsConstructor
+@Entity
+@Table(name = "playbacks")
 public class JpaPlaybackEntity {
+    @Id
     private UUID id;
     private UUID userId;
     private LocalDate date;

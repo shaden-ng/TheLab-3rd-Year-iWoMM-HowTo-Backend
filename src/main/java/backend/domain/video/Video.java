@@ -8,6 +8,6 @@ import java.util.List;
 @Getter
 @AllArgsConstructor
 public class Video {
-    private String url;
+    private String videoUrl;
     private List<VideoChapter> chapters;
 }

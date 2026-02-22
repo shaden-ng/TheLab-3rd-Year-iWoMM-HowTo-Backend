@@ -11,9 +11,14 @@ import java.util.List;
 @Getter
 @AllArgsConstructor
 public class User extends RoleOwner {
+    public static final String DEFAULT_PROFILE_PICTURE = "https://t3.ftcdn.net/jpg/04/16/22/80/360_F_416228065_DiEbCnXVdExfMI8q6FfAmGqcHixYLHYP.jpg";
+
     private UserId id;
     private String username;
     private String email;
+    private String firstName;
+    private String lastName;
+    private String profilePicture;
 
     private List<PlaybackId> playbacks;
 

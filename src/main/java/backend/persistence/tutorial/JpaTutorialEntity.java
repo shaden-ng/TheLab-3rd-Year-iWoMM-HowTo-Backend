@@ -29,7 +29,7 @@ public class JpaTutorialEntity {
     @Enumerated(value = EnumType.STRING)
     private Theme theme;
     @ElementCollection(fetch = FetchType.EAGER)
-    @CollectionTable(name = "tutorial_materials")
+    @CollectionTable(name = "tutorial_materials", joinColumns = @JoinColumn(name = "tutorial_id"))
     private List<JpaMaterialEntity> materials;
     private String approvedBy;
 

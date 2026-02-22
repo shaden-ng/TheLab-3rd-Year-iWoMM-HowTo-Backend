@@ -1,6 +1,5 @@
 package backend.persistence.video;
 
-import backend.domain.video.Video;
 import backend.domain.video.VideoChapter;
 import jakarta.persistence.Embeddable;
 import lombok.NoArgsConstructor;

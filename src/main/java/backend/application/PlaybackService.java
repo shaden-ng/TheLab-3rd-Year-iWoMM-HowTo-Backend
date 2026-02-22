@@ -1,5 +1,6 @@
 package backend.application;
 
+import backend.domain.exception.NotFoundException;
 import backend.domain.tutorial.TutorialId;
 import backend.domain.user.User;
 import backend.domain.user.UserId;
@@ -28,7 +29,7 @@ public class PlaybackService {
     public Playback watchTutorialVideo(UserId userId, TutorialId tutorialId) {
 
         // Check daily limit
-        User user = userService.getUser(userId);
+        User user = userService.getUser(userId).orElseThrow(() -> new NotFoundException("User Not Found with id: " + userId.id()));
         user.checkCanStartPlayback(playbackRepository);
 
         LocalDate today = LocalDate.now();

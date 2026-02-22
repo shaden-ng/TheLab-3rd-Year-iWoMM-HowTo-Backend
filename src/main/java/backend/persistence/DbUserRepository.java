@@ -1,12 +1,13 @@
 package backend.persistence;
 
-import backend.domain.exception.NotFoundException;
 import backend.domain.user.User;
 import backend.domain.user.UserId;
 import backend.domain.user.UserRepository;
 import backend.persistence.user.JpaUserEntity;
 import backend.persistence.user.JpaUserRepository;
 import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
 
 @Repository
 public class DbUserRepository implements UserRepository {
@@ -22,7 +23,13 @@ public class DbUserRepository implements UserRepository {
     }
 
     @Override
-    public User getUser(UserId userId) {
-        return this.jpaUserRepository.findById(userId.id()).map(JpaUserEntity::toDomain).orElseThrow(() -> new NotFoundException("User Not Found with id: " + userId.id()));
+    public Optional<User> getUser(UserId userId) {
+        return this.jpaUserRepository.findById(userId.id()).map(JpaUserEntity::toDomain);
+    }
+
+    @Override
+    public void save(User user) {
+        JpaUserEntity jpaUserEntity = JpaUserEntity.fromDomain(user);
+        this.jpaUserRepository.save(jpaUserEntity);
     }
 }

@@ -15,7 +15,7 @@ public record TutorialDto(UUID id, String title, String description, String vide
                 tutorial.getId().id(),
                 tutorial.getTitle(),
                 tutorial.getDescription(),
-                tutorial.getVideo().getUrl(),
+                tutorial.getVideo().getVideoUrl(),
                 tutorial.getTheme(),
                 tutorial.getMaterials()
                         .stream()

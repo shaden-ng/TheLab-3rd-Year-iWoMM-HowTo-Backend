@@ -6,6 +6,8 @@ import backend.domain.user.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Optional;
+
 @Service
 @Transactional
 public class UserService {
@@ -15,7 +17,12 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
-    public User getUser(UserId userId) {
+    public Optional<User> getUser(UserId userId) {
         return this.userRepository.getUser(userId);
+    }
+
+    public User addUser(User user) {
+        this.userRepository.save(user);
+        return user;
     }
 }
