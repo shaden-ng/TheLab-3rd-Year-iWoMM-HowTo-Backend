@@ -1,5 +1,6 @@
 package backend.persistence.video;
 
+import backend.domain.video.Video;
 import backend.domain.video.VideoChapter;
 import jakarta.persistence.Embeddable;
 import lombok.NoArgsConstructor;
@@ -21,6 +22,13 @@ public class JpaVideoChapterEmbeddable {
         return new JpaVideoChapterEmbeddable(
                 videoChapter.getStartTime(),
                 videoChapter.getEndTime()
+        );
+    }
+
+    public VideoChapter toDomain() {
+        return new VideoChapter(
+                startTime,
+                endTime
         );
     }
 }

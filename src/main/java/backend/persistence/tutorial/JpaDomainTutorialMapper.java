@@ -30,7 +30,7 @@ public class JpaDomainTutorialMapper {
                 new TutorialId(entity.getTutorialId()),
                 entity.getTitle(),
                 entity.getDescription(),
-                new VideoId(entity.getVideoId()),
+                entity.getVideo().toDomain(),
                 entity.getTheme(),
                 entity.getMaterials().stream()
                         .map(JpaMaterialEntity::toDomain)

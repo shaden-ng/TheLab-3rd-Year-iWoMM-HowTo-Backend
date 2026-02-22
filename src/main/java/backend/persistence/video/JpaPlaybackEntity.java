@@ -1,8 +1,6 @@
 package backend.persistence.video;
 
 import backend.domain.video.Playback;
-import backend.persistence.tutorial.JpaMaterialEntity;
-import backend.persistence.tutorial.JpaTutorialEntity;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import org.jmolecules.ddd.annotation.AggregateRoot;

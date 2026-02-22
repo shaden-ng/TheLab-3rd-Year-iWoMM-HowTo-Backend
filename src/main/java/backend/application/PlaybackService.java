@@ -1,11 +1,8 @@
 package backend.application;
 
-import backend.api.dto.PlaybackDto;
 import backend.domain.tutorial.TutorialId;
 import backend.domain.user.User;
 import backend.domain.user.UserId;
-import backend.domain.user.UserRepository;
-import backend.domain.user.roles.RegularUser;
 import backend.domain.video.Playback;
 import backend.domain.video.PlaybackId;
 import backend.domain.video.PlaybackRepository;

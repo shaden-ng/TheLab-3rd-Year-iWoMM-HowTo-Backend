@@ -1,6 +1,5 @@
 package backend.domain.video;
 
-import backend.api.dto.PlaybackDto;
 import backend.domain.tutorial.TutorialId;
 import backend.domain.user.UserId;
 import org.springframework.stereotype.Repository;

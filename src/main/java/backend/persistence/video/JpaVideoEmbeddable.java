@@ -29,4 +29,13 @@ public class JpaVideoEmbeddable {
                         .toList()
         );
     }
+
+    public Video toDomain() {
+        return new Video(
+                url,
+                chapters.stream()
+                        .map(JpaVideoChapterEmbeddable::toDomain)
+                        .toList()
+        );
+    }
 }

@@ -6,7 +6,6 @@ import backend.domain.user.UserId;
 import backend.domain.user.UserRepository;
 import backend.persistence.user.JpaUserEntity;
 import backend.persistence.user.JpaUserRepository;
-import org.springframework.data.crossstore.ChangeSetPersister;
 import org.springframework.stereotype.Repository;
 
 @Repository
