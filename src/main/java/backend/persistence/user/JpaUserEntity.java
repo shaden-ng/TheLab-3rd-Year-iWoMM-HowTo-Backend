@@ -1,6 +1,10 @@
 package backend.persistence.user;
 
+import backend.domain.user.User;
+import backend.domain.user.UserId;
+import backend.domain.video.PlaybackId;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import org.jmolecules.ddd.annotation.AggregateRoot;
 
@@ -11,6 +15,7 @@ import java.util.UUID;
 @Entity
 @Table(name = "users")
 @NoArgsConstructor
+@AllArgsConstructor
 public class JpaUserEntity {
     @Id
     private UUID id;
@@ -21,10 +26,12 @@ public class JpaUserEntity {
     @CollectionTable(name = "user_playbacks")
     private List<UUID> playbacks;
 
-    public JpaUserEntity(UUID id, String username, String email, List<UUID> playbacks) {
-        this.id = id;
-        this.username = username;
-        this.email = email;
-        this.playbacks = playbacks;
+    public User toDomain() {
+        return new User(
+                new UserId(id),
+                username,
+                email,
+                playbacks.stream().map(PlaybackId::new).toList()
+        );
     }
 }

@@ -1,11 +1,11 @@
 package backend.domain.video;
 
-import org.jmolecules.ddd.annotation.Entity;
+import lombok.Getter;
 
 import java.time.LocalTime;
 
-@Entity
-public class VideoChapters {
+@Getter
+public class VideoChapter {
     private LocalTime startTime;
     private LocalTime endTime;
 }

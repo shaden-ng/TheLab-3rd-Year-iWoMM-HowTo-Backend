@@ -1,4 +1,4 @@
-package backend.persistence;
+package backend.persistence.tutorial;
 
 import backend.domain.tutorial.Material;
 import jakarta.persistence.Embeddable;

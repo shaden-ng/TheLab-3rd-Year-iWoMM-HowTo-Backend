@@ -2,18 +2,20 @@ package backend.api.dto;
 
 import backend.domain.tutorial.Theme;
 import backend.domain.tutorial.Tutorial;
+import org.jmolecules.ddd.annotation.ValueObject;
 
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+@ValueObject
 public record TutorialDto(UUID id, String title, String description, String videoUrl, Theme theme, List<MaterialDto> materials, boolean isApproved) {
     public static TutorialDto fromDomain(Tutorial tutorial) {
         return new TutorialDto(
                 tutorial.getId().id(),
                 tutorial.getTitle(),
                 tutorial.getDescription(),
-                tutorial.getVideoUrl(),
+                tutorial.getVideo().getUrl(),
                 tutorial.getTheme(),
                 tutorial.getMaterials()
                         .stream()
