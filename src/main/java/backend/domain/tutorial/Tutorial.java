@@ -1,6 +1,7 @@
 package backend.domain.tutorial;
 
 import backend.domain.user.roles.Admin;
+import backend.domain.video.Video;
 import jakarta.persistence.ElementCollection;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -15,7 +16,7 @@ public class Tutorial {
     private TutorialId id;
     private String title;
     private String description;
-    private String videoUrl;
+    private Video video;
     private Theme theme;
     @ElementCollection
     private List<Material> materials;

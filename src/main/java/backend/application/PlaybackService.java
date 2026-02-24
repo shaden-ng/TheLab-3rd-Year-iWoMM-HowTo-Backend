@@ -1,0 +1,63 @@
+package backend.application;
+
+import backend.domain.exception.NotFoundException;
+import backend.domain.tutorial.TutorialId;
+import backend.domain.user.User;
+import backend.domain.user.UserId;
+import backend.domain.user.roles.RegularUser;
+import backend.domain.video.Playback;
+import backend.domain.video.PlaybackId;
+import backend.domain.video.PlaybackRepository;
+import lombok.NonNull;
+import org.jspecify.annotations.Nullable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.Optional;
+import java.util.UUID;
+
+@Service
+@Transactional
+public class PlaybackService {
+    private final PlaybackRepository playbackRepository;
+    private final UserService userService;
+
+    public PlaybackService(PlaybackRepository playbackRepository, UserService userService) {
+        this.playbackRepository = playbackRepository;
+        this.userService = userService;
+    }
+
+    public Playback watchTutorialVideo(UserId userId, TutorialId tutorialId) {
+        LocalDate today = LocalDate.now();
+
+        //Check if User already watched video
+        Optional<Playback> existingPlayback = playbackRepository.findByUserIdAndTutorialIdAndDate(userId, tutorialId, today);
+
+        if (existingPlayback.isPresent()) {
+            return existingPlayback.get();
+        }
+
+        // Check daily limit
+        User user = userService.getUser(userId).orElseThrow(() -> new NotFoundException("User Not Found with id: " + userId.id()));
+        user.checkCanStartPlayback(playbackRepository);
+
+        Playback playback = new Playback(
+                new PlaybackId(UUID.randomUUID()),
+                userId,
+                today,
+                LocalTime.now(),
+                null,
+                tutorialId
+        );
+        playbackRepository.save(playback);
+
+        return playback;
+    }
+
+    public Integer getVideosAmountToday(UserId userId) {
+        int watchedVideosAmount = playbackRepository.countByUserIdAndDate(userId, LocalDate.now());
+        return RegularUser.MAX_VIDEOS_PER_DAY - watchedVideosAmount;
+    }
+}
