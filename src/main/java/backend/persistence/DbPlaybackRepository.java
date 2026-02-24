@@ -27,7 +27,7 @@ public class DbPlaybackRepository implements PlaybackRepository {
 
     @Override
     public Optional<Playback> findByUserIdAndTutorialIdAndDate(UserId userId, TutorialId tutorialId, LocalDate date) {
-        return Optional.empty();
+        return this.jpaPlaybackRepository.getByUserIdAndTutorialIdAndDate(userId.id(), tutorialId.id(), date).map(JpaPlaybackEntity::toDomain);
     }
 
     @Override

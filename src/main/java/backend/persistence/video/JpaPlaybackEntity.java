@@ -1,6 +1,9 @@
 package backend.persistence.video;
 
+import backend.domain.tutorial.TutorialId;
+import backend.domain.user.UserId;
 import backend.domain.video.Playback;
+import backend.domain.video.PlaybackId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -37,4 +40,14 @@ public class JpaPlaybackEntity {
         );
     }
 
+    public Playback toDomain() {
+        return new Playback(
+                new PlaybackId(id),
+                new UserId(userId),
+                date,
+                startTime,
+                endTime,
+                new TutorialId(tutorialId)
+        );
+    }
 }

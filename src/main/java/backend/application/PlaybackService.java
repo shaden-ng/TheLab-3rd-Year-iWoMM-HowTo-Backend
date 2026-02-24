@@ -27,11 +27,6 @@ public class PlaybackService {
     }
 
     public Playback watchTutorialVideo(UserId userId, TutorialId tutorialId) {
-
-        // Check daily limit
-        User user = userService.getUser(userId).orElseThrow(() -> new NotFoundException("User Not Found with id: " + userId.id()));
-        user.checkCanStartPlayback(playbackRepository);
-
         LocalDate today = LocalDate.now();
 
         //Check if User already watched video
@@ -40,6 +35,10 @@ public class PlaybackService {
         if (existingPlayback.isPresent()) {
             return existingPlayback.get();
         }
+
+        // Check daily limit
+        User user = userService.getUser(userId).orElseThrow(() -> new NotFoundException("User Not Found with id: " + userId.id()));
+        user.checkCanStartPlayback(playbackRepository);
 
         Playback playback = new Playback(
                 new PlaybackId(UUID.randomUUID()),

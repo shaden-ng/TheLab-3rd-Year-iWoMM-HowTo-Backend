@@ -5,13 +5,11 @@ import backend.application.PlaybackService;
 import backend.domain.tutorial.TutorialId;
 import backend.domain.user.UserId;
 import backend.domain.video.Playback;
+import lombok.NonNull;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 
@@ -24,8 +22,8 @@ public class PlaybackController {
         this.playbackService = playbackService;
     }
 
-    @PostMapping("/watch-video")
-    public ResponseEntity<PlaybackDto> watchTutorialVideo(@AuthenticationPrincipal Jwt jwt, @RequestParam UUID id) {
+    @PostMapping("/watch-video/{id}")
+    public ResponseEntity<@NonNull PlaybackDto> watchTutorialVideo(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
         UserId userId = new UserId(UUID.fromString(jwt.getSubject()));
         TutorialId tutorialId = new TutorialId(id);
 

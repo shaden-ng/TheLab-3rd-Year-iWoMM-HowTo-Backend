@@ -33,16 +33,6 @@ public class JpaTutorialEntity {
     private List<JpaMaterialEntity> materials;
     private String approvedBy;
 
-//    public JpaTutorialEntity(UUID tutorialId, String title, String description, JpaVideoEmbeddable video, Theme theme, List<JpaMaterialEntity> materials, String approvedBy) {
-//        this.tutorialId = tutorialId;
-//        this.title = title;
-//        this.description = description;
-//        this.video = video;
-//        this.theme = theme;
-//        this.materials = materials;
-//        this.approvedBy = approvedBy;
-//    }
-
     public static JpaTutorialEntity fromDomain(Tutorial tutorial) {
         String approvedByUsername = null;
         if (tutorial.getApprovedBy() != null && tutorial.getApprovedBy().getOwner() instanceof User user) {
