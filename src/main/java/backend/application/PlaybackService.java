@@ -4,9 +4,12 @@ import backend.domain.exception.NotFoundException;
 import backend.domain.tutorial.TutorialId;
 import backend.domain.user.User;
 import backend.domain.user.UserId;
+import backend.domain.user.roles.RegularUser;
 import backend.domain.video.Playback;
 import backend.domain.video.PlaybackId;
 import backend.domain.video.PlaybackRepository;
+import lombok.NonNull;
+import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -51,5 +54,10 @@ public class PlaybackService {
         playbackRepository.save(playback);
 
         return playback;
+    }
+
+    public Integer getVideosAmountToday(UserId userId) {
+        int watchedVideosAmount = playbackRepository.countByUserIdAndDate(userId, LocalDate.now());
+        return RegularUser.MAX_VIDEOS_PER_DAY - watchedVideosAmount;
     }
 }

@@ -31,5 +31,9 @@ public class PlaybackController {
         return ResponseEntity.ok(PlaybackDto.fromDomain(playback));
     }
 
-    //TODO refactor frontend add video entity
+    @GetMapping("/videos-left")
+    public ResponseEntity<@NonNull Integer> getVideosAmountToday(@AuthenticationPrincipal Jwt jwt){
+        UserId userId = new UserId(UUID.fromString(jwt.getSubject()));
+        return ResponseEntity.ok(playbackService.getVideosAmountToday(userId));
+    }
 }
