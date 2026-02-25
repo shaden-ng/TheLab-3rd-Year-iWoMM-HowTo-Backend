@@ -18,27 +18,25 @@ body {
     min-height: 100vh;
 }
 
-/* Header Logo / Title */
+/* Header Logo / Title*/
 #kc-header-wrapper {
     /*font-family: 'Permanent Marker', cursive;*/
-    color: var(--pf-global--primary-color--400);
-    -webkit-text-stroke: 1px #282828;
-    text-shadow: 0 4px 4px #282828;
-    font-weight: bold;
-    font-size: xxx-large;
-    text-align: center;
-    padding: 0;
+    /*color: var(--pf-global--primary-color--400);*/
+    /*-webkit-text-stroke: 1px #282828;*/
+    /*text-shadow: 0 4px 4px #282828;*/
+    /*font-weight: bold;*/
+    /*font-size: xxx-large;*/
+    /*text-align: center;*/
+    /*text-transform: none;*/
+    /*padding: 0;*/
+    display: none;
 }
 
 /* Card */
 .card-pf {
     background: var(--pf-global--primary-color--100);
-    /*padding: 2rem 2.5rem;*/
-    /*max-width: 420px;*/
-    /*margin: auto;*/
     border-radius: 0.75rem;
     box-shadow: 0 6px 16px rgba(0,0,0,0.5);
-    border: 6px solid var(--pf-global--primary-color--100);
 }
 
 /* Title */
@@ -56,23 +54,32 @@ body {
     font-size: 1rem;
 }
 
+.pf-c-input-group{
+    border-radius: 20px; /* controls the button shape */
+    background-color: #5077a9;
+    color: var(--pf-global--primary-color--200);
+}
+
 /* Inputs */
 .pf-c-form-control {
     /*border-radius: 0.6rem;*/
     background-color: #5077a9;
     border-color: #265db7;
     color: var(--pf-global--primary-color--200);
+    border-radius: 20px; /* controls the button shape */
 }
 
-/* Submit Button */
-/*#kc-login { can be removed if no styling in the future*/
-    /*border-radius: 0.8rem;*/
-    /*padding: 0.75rem;*/
-    /*color: white;*/
-    /*font-size: 1.1rem;*/
-    /*font-weight: 600;*/
-    /*transition: all 0.2s ease;*/
-/*}*/
+.pf-c-button.pf-m-control {
+    /*background-color: #5077a9;*/
+    /*border-radius: 20px; !* controls the button shape *!*/
+    border-radius: 0 20px 20px 0; /* only round the right side */
+}
+
+.pf-c-button.pf-m-control::after {
+    border-color: #5077a9 !important;
+    border-radius: 0 20px 20px 0 !important; /* match the button shape */
+}
+
 
 #kc-form-buttons input{
     border-radius: 0.8rem;
