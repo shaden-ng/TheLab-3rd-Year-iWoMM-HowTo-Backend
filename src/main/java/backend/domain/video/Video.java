@@ -1,9 +1,13 @@
 package backend.domain.video;
 
-import org.jmolecules.ddd.annotation.Entity;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
 
-@Entity
+import java.util.List;
+
+@Getter
+@AllArgsConstructor
 public class Video {
-    private String url;
-    private VideoChapters chapters;
+    private String videoUrl;
+    private List<VideoChapter> chapters;
 }

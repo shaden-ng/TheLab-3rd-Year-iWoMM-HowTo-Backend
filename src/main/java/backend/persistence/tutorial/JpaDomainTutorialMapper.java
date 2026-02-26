@@ -5,7 +5,6 @@ import backend.domain.tutorial.TutorialId;
 import backend.domain.user.User;
 import backend.domain.user.UserRepository;
 import backend.domain.user.roles.Admin;
-import backend.persistence.JpaMaterialEntity;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -31,7 +30,7 @@ public class JpaDomainTutorialMapper {
                 new TutorialId(entity.getTutorialId()),
                 entity.getTitle(),
                 entity.getDescription(),
-                entity.getVideoUrl(),
+                entity.getVideo().toDomain(),
                 entity.getTheme(),
                 entity.getMaterials().stream()
                         .map(JpaMaterialEntity::toDomain)
