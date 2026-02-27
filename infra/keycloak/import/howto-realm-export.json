@@ -1685,6 +1685,29 @@
         "clientSecret": "**********",
         "caseSensitiveOriginalUsername": "false"
       }
+    },
+    {
+      "alias": "google",
+      "displayName": "",
+      "internalId": "f2471e5d-d656-4c2e-8b94-0441080916e5",
+      "providerId": "google",
+      "enabled": true,
+      "updateProfileFirstLoginMode": "on",
+      "trustEmail": false,
+      "storeToken": false,
+      "addReadTokenRoleOnCreate": false,
+      "authenticateByDefault": false,
+      "linkOnly": false,
+      "hideOnLogin": false,
+      "config": {
+        "acceptsPromptNoneForwardFromClient": "false",
+        "clientId": "95384121543-qh2sa4vurshie572hhb39r6uar40ndfe.apps.googleusercontent.com",
+        "disableUserInfo": "false",
+        "filteredByClaim": "false",
+        "syncMode": "LEGACY",
+        "clientSecret": "**********",
+        "caseSensitiveOriginalUsername": "false"
+      }
     }
   ],
   "identityProviderMappers": [],
