@@ -48,7 +48,7 @@ public class PlaybackService {
                 userId,
                 today,
                 LocalTime.now(),
-                null,
+                null, //TODO update with api call when user leaves video page
                 tutorialId
         );
         playbackRepository.save(playback);
