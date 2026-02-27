@@ -1,0 +1,135 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
+
+/* Colors */
+:root{
+    --pf-global--primary-color--100: hsl(220, 42%, 29%);
+    --pf-global--primary-color--200: hsl(0, 0%, 100%);
+    --pf-global--primary-color--300: hsl(215, 44%, 19%);
+    --pf-global--primary-color--400: hsl(181, 38%, 54%);
+    --pf-global--primary-color--500: hsl(181, 38%, 54%);
+    --pf-global--primary-color--600: hsl(214, 36%, 49%);
+}
+
+/* Page Background */
+body {
+    font-family: 'Inter', cursive;
+    color: var(--pf-global--primary-color--200);
+    background-color: var(--pf-global--primary-color--300) !important;
+    min-height: 100vh;
+}
+
+/* Header Logo / Title*/
+#kc-header-wrapper {
+    /*font-family: 'Permanent Marker', cursive;*/
+    /*color: var(--pf-global--primary-color--400);*/
+    /*-webkit-text-stroke: 1px #282828;*/
+    /*text-shadow: 0 4px 4px #282828;*/
+    /*font-weight: bold;*/
+    /*font-size: xxx-large;*/
+    /*text-align: center;*/
+    /*text-transform: none;*/
+    /*padding: 0;*/
+    display: none;
+}
+
+/* Card */
+.card-pf {
+    background: var(--pf-global--primary-color--100);
+    border-radius: 1rem;
+}
+
+/* Title */
+#kc-page-title {
+    font-family: 'Inter', cursive;
+    font-size: 3rem;
+    font-weight: 600;
+    color: var(--pf-global--primary-color--200);
+}
+
+/* Labels */
+.pf-c-form__label-text {
+    font-family: 'Inter', cursive;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+
+/* Inputs */
+.pf-c-form-control {
+    font-family: 'Inter', cursive;
+    background-color: var(--pf-global--primary-color--600);
+    border-color: #265db7;
+    color: var(--pf-global--primary-color--200);
+    border-radius: 20px; /* controls the button shape */
+}
+
+/*show password*/
+.pf-c-button.pf-m-control {
+    border-radius: 0 20px 20px 0; /* only round the right side */
+}
+
+.pf-c-button.pf-m-control::after {
+    border-radius: 0 20px 20px 0 !important; /* match the button shape */
+}
+
+/*show password inputs*/
+.pf-c-input-group{
+    font-family: 'Inter', cursive;
+    border-radius: 20px; /* controls the button shape */
+    background-color: var(--pf-global--primary-color--600);
+    color: var(--pf-global--primary-color--200);
+}
+
+/*submit buttons*/
+#kc-form-buttons input{
+    font-family: 'Inter', cursive;
+    border-radius: 0.8rem;
+    padding: 0.75rem;
+    background-color: var(--pf-global--primary-color--400);
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+/* Register Section (Nieuwe Gebruiker)*/
+#kc-registration span {
+    font-family: 'Inter', cursive;
+    color: var(--pf-global--primary-color--200);
+    font-size: 0.95rem;
+}
+
+/*aanmelden link*/
+#kc-registration a {
+    font-family: 'Inter', cursive;
+    color: #b2d8d8;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+
+#kc-form-options div span a{
+    font-family: 'Inter', cursive;
+    color: var(--pf-global--primary-color--200);
+    font-weight: 600;
+}
+
+.subtitle {
+    font-family: 'Inter', cursive;
+    color: var(--pf-global--primary-color--200);
+    font-weight: 600;
+}
+
+.required {
+    font-family: 'Inter', cursive;
+    color: var(--pf-global--primary-color--200);
+    font-weight: 600;
+}
+
+/*"of log in met"*/
+.kc-social-section h2 {
+    font-family: 'Inter', cursive;
+    color: var(--pf-global--primary-color--200);
+    font-weight: 600;
+}

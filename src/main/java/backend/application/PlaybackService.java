@@ -8,8 +8,6 @@ import backend.domain.user.roles.RegularUser;
 import backend.domain.video.Playback;
 import backend.domain.video.PlaybackId;
 import backend.domain.video.PlaybackRepository;
-import lombok.NonNull;
-import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -48,7 +46,7 @@ public class PlaybackService {
                 userId,
                 today,
                 LocalTime.now(),
-                null,
+                null, //TODO update with api call when user leaves video page
                 tutorialId
         );
         playbackRepository.save(playback);
