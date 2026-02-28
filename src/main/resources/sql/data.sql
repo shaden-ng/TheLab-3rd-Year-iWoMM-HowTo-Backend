@@ -15,12 +15,15 @@ INSERT INTO users (id, email, first_name, last_name, profile_picture, username)
 VALUES ('11111111-1111-1111-1111-000000000000', 'abir@gmail.com', 'abir', 'user',
         'https://t3.ftcdn.net/jpg/04/16/22/80/360_F_416228065_DiEbCnXVdExfMI8q6FfAmGqcHixYLHYP.jpg', 'UserAbir'),
        ('22222222-2222-2222-2222-000000000000', 'shaden@gmail.com', 'shaden', 'user',
-        'https://t3.ftcdn.net/jpg/04/16/22/80/360_F_416228065_DiEbCnXVdExfMI8q6FfAmGqcHixYLHYP.jpg', 'UserShaden');
+        'https://t3.ftcdn.net/jpg/04/16/22/80/360_F_416228065_DiEbCnXVdExfMI8q6FfAmGqcHixYLHYP.jpg', 'UserShaden'),
+       ('33333333-3333-3333-3333-000000000000', 'premium@gmail.com', 'test', 'Premium',
+        'https://t3.ftcdn.net/jpg/04/16/22/80/360_F_416228065_DiEbCnXVdExfMI8q6FfAmGqcHixYLHYP.jpg', 'testPremium');
 
 INSERT INTO user_roles (user_id, role_name)
 VALUES
     ('11111111-1111-1111-1111-000000000000', 'RegularUser'),
-    ('22222222-2222-2222-2222-000000000000', 'RegularUser');
+    ('22222222-2222-2222-2222-000000000000', 'RegularUser'),
+    ('33333333-3333-3333-3333-000000000000', 'PremiumUser');
 
 -- -- insert playbacks
 -- -- Seed playbacks for user Abir

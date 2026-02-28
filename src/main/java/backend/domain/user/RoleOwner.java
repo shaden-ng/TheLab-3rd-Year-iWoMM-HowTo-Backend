@@ -9,7 +9,7 @@ import java.util.List;
 @Getter
 public class RoleOwner {
 
-    private List<Role> roles = new ArrayList<>();
+    private final List<Role> roles = new ArrayList<>();
 
     public void addRole(Role role) {
         role.assignOwner(this);
