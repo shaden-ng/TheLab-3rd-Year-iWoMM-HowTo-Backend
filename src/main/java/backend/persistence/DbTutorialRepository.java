@@ -1,12 +1,14 @@
 package backend.persistence;
 
 import backend.domain.tutorial.Tutorial;
+import backend.domain.tutorial.TutorialId;
 import backend.domain.tutorial.TutorialRepository;
 import backend.persistence.tutorial.JpaDomainTutorialMapper;
 import backend.persistence.tutorial.JpaTutorialRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public class DbTutorialRepository implements TutorialRepository {
@@ -25,5 +27,10 @@ public class DbTutorialRepository implements TutorialRepository {
                 .stream()
                 .map(mapper::toDomain)
                 .toList();
+    }
+
+    @Override
+    public Optional<Tutorial> getTutorial(TutorialId tutorialId) {
+        return jpaTutorialRepository.findById(tutorialId.id()).map(mapper::toDomain);
     }
 }
