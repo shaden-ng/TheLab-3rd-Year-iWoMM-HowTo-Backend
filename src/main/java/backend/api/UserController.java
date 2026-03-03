@@ -1,0 +1,33 @@
+package backend.api;
+
+import backend.api.dto.UserDto;
+import backend.application.UserService;
+import backend.domain.user.User;
+import backend.domain.user.UserId;
+import jakarta.annotation.PostConstruct;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/api/user")
+public class UserController {
+
+    private final UserService userService;
+
+    public UserController(UserService userService) {
+        this.userService = userService;
+    }
+
+    @GetMapping("/me")
+    public UserDto getCurrentUser(@AuthenticationPrincipal Jwt jwt) {
+        UserId userId = new UserId(UUID.fromString(jwt.getSubject()));
+        User user = userService.getUser(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        return UserDto.fromDomain(user);
+    }
+}
