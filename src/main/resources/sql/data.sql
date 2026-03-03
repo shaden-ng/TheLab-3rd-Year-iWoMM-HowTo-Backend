@@ -29,7 +29,7 @@ VALUES ('00000000-0000-0000-0000-000000000001', 'Hoe maak ik een grasmaaier scho
         'https://www.youtube.com/watch?v=Q5FRHxmmlMU', 'AUTO'),
        ('00000000-0000-0000-0000-000000000010', 'Houten deur installeren',
         'In dit filmpje wordt getoond hoe je een houten Woodeko deur installeert.',
-        'https://www.youtube.com/watch?v=CTP07aNGne4', 'HUIS'),
+        'https://www.youtube.com/watch?v=LsFzTGQon04', 'HUIS'),
        ('00000000-0000-0000-0000-000000000011', 'Gaten vullen in de muur: zo doe je dat',
         'Wil je zelf aan de slag met het vullen van gaten in de muur? In dit stappenplan lees je hoe je dat aanpakt!',
         'https://www.youtube.com/watch?v=gdyFJTl4sMw', 'HUIS'),
