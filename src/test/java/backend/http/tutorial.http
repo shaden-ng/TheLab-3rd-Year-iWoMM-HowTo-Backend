@@ -14,3 +14,16 @@ GET http://localhost:8080/api/tutorials/search?title=grasmaaier
 Content-Type: application/json
 Accept: application/json
 Authorization: Bearer {{token}}
+
+### test youtube api call
+GET https://www.googleapis.com/youtube/v3/videos
+    ?part=snippet,contentDetails
+    &id=IvgPhcKZiDM
+    &key=AIzaSyDz2nSjkWkoMtrJMn_Z5DQx57DFGdqDNnY
+
+### get youtube video chapters
+
+GET http://localhost:8080/api/tutorials/00000000-0000-0000-0000-000000000003/video-chapters
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
