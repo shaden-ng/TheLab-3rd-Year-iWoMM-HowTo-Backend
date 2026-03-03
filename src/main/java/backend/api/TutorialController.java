@@ -1,6 +1,7 @@
 package backend.api;
 
 import backend.api.dto.TutorialDto;
+import backend.api.dto.VideoChapterDto;
 import backend.application.TutorialService;
 import backend.domain.tutorial.TutorialId;
 import backend.domain.video.VideoChapter;
@@ -31,8 +32,8 @@ public class TutorialController {
     }
 
     @GetMapping("/{id}/video-chapters")
-    public ResponseEntity<@NonNull List<VideoChapter>> getVideoChapters(@PathVariable UUID id){
+    public ResponseEntity<@NonNull List<VideoChapterDto>> getVideoChapters(@PathVariable UUID id){
         List<VideoChapter> chapters = tutorialService.getVideoChapters(new TutorialId(id));
-        return ResponseEntity.ok(chapters);
+        return ResponseEntity.ok(chapters.stream().map(VideoChapterDto::fromDomain).toList());
     }
 }
