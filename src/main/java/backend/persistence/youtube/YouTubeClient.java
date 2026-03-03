@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
 
+import java.time.Duration;
 import java.util.List;
 
 @Component
@@ -18,20 +19,28 @@ public class YouTubeClient {
         this.apiKey = apiKey;
     }
 
-    public List<VideoChapter> getVideoChapters(String videoId) {
+    public YouTubeVideoDetails getVideoDetails(String videoId) {
         String url = String.format(
-                "https://www.googleapis.com/youtube/v3/videos?part=snippet&id=%s&key=%s",
+                "https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails&id=%s&key=%s",
                 videoId, apiKey
         );
 
         VideoListResponse response = restTemplate.getForObject(url, VideoListResponse.class);
 
         if (response == null || response.items().isEmpty()) {
-            return List.of();
+            return new YouTubeVideoDetails(List.of(), Duration.ZERO);
         }
 
         String description = response.items().getFirst().snippet().description();
+        String durationIso = response.items().getFirst().contentDetails().duration();
 
-        return ChapterParser.parse(description);
+        Duration videoDuration = parseDuration(durationIso);
+        List<VideoChapter> chapters = ChapterParser.parse(description);
+
+        return new YouTubeVideoDetails(chapters, videoDuration);
+    }
+
+    private Duration parseDuration(String isoDuration) {
+        return Duration.parse(isoDuration);
     }
 }

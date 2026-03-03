@@ -4,6 +4,7 @@ import backend.domain.tutorial.Tutorial;
 import backend.domain.tutorial.TutorialId;
 import backend.domain.tutorial.TutorialRepository;
 import backend.persistence.tutorial.JpaDomainTutorialMapper;
+import backend.persistence.tutorial.JpaTutorialEntity;
 import backend.persistence.tutorial.JpaTutorialRepository;
 import org.springframework.stereotype.Repository;
 
@@ -32,5 +33,10 @@ public class DbTutorialRepository implements TutorialRepository {
     @Override
     public Optional<Tutorial> getTutorial(TutorialId tutorialId) {
         return jpaTutorialRepository.findById(tutorialId.id()).map(mapper::toDomain);
+    }
+
+    @Override
+    public void saveTutorial(Tutorial tutorial) {
+        jpaTutorialRepository.save(JpaTutorialEntity.fromDomain(tutorial));
     }
 }

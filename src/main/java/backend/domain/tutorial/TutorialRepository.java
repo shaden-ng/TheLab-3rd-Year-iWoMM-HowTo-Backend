@@ -8,4 +8,6 @@ public interface TutorialRepository {
     List<Tutorial> searchTutorials(String title);
 
     Optional<Tutorial> getTutorial(TutorialId tutorialId);
+
+    void saveTutorial(Tutorial tutorial);
 }
