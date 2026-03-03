@@ -461,6 +461,7 @@
   "webAuthnPolicyPasswordlessExtraOrigins": [],
   "users": [
     {
+      "id": "33333333-3333-3333-3333-000000000000",
       "username": "test",
       "firstName": "test",
       "lastName": "user",
@@ -515,7 +516,7 @@
       ]
     },
     {
-      "id": "33333333-3333-3333-3333-000000000000",
+      "id": "44444444-4444-4444-4444-000000000000",
       "username": "testPremium",
       "firstName": "test",
       "lastName": "premium",
