@@ -27,3 +27,10 @@ GET http://localhost:8080/api/tutorials/00000000-0000-0000-0000-000000000003/vid
 Content-Type: application/json
 Accept: application/json
 Authorization: Bearer {{token}}
+
+### get all themes
+
+GET http://localhost:8080/api/tutorials/themes
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}

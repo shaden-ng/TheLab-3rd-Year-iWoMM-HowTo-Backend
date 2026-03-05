@@ -17,4 +17,9 @@ public class GlobalExceptionsHandler {
     public ResponseEntity<@NonNull String> handleNotFound(NotFoundException ex) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
     }
+
+    @ExceptionHandler(UserNotAllowedException.class)
+    public ResponseEntity<@NonNull String> handleNotFound(UserNotAllowedException ex) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(ex.getMessage());
+    }
 }

@@ -6,7 +6,6 @@ import org.springframework.web.client.RestTemplate;
 
 @Configuration
 public class YouTubeConfig {
-
     @Bean
     public RestTemplate restTemplate() {
         return new RestTemplate();
