@@ -37,9 +37,14 @@ public class DbPlaybackRepository implements PlaybackRepository {
     }
 
     @Override
-    public List<Playback> findByUserId(UserId userId) {
-        return this.jpaPlaybackRepository.getByUserId(userId.id()).stream()
-                .map(JpaPlaybackEntity::toDomain)
-                .toList();
+    public Integer getTotalPlaybacksByUserId(UserId userId) {
+        return this.jpaPlaybackRepository.countByUserId(userId.id());
     }
+
+    @Override
+    public Integer getTotalUniquePlaybacksByUserId(UserId userId) {
+        return jpaPlaybackRepository.countDistinctByUserId(userId.id());
+    }
+
+
 }

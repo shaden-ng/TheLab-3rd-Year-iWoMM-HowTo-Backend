@@ -1,5 +1,6 @@
 package backend.application;
 
+import backend.api.dto.PlaybackStatsDto;
 import backend.domain.exception.NotFoundException;
 import backend.domain.tutorial.TutorialId;
 import backend.domain.user.User;
@@ -35,6 +36,7 @@ public class PlaybackService {
         Optional<Playback> existingPlayback = playbackRepository.findByUserIdAndTutorialIdAndDate(userId, tutorialId, today);
 
         if (existingPlayback.isPresent()) {
+
             return existingPlayback.get();
         }
 
@@ -60,5 +62,23 @@ public class PlaybackService {
         if(user.is(PremiumUser.class)) return -1; // consisting invalid number so that it can be turned into a unlimited symbol
         int watchedVideosAmount = playbackRepository.countByUserIdAndDate(userId, LocalDate.now());
         return RegularUser.MAX_VIDEOS_PER_DAY - watchedVideosAmount;
+    }
+
+//    public Integer getTotalPlaybacks(UserId userId) {
+//        return playbackRepository.getTotalPlaybacksByUserId(userId);
+//    }
+//
+//    public Integer getUniquePlaybacks(UserId userId) {
+//        return playbackRepository.getTotalUniquePlaybacksByUserId(userId);
+//    }
+
+    public PlaybackStatsDto getPlaybackStatsOfUser(UserId userId) {
+        Integer totalPlaybacks = playbackRepository.getTotalPlaybacksByUserId(userId);
+        Integer uniqueTutorials = playbackRepository.getTotalUniquePlaybacksByUserId(userId);
+
+        return new PlaybackStatsDto(
+                totalPlaybacks,
+                uniqueTutorials
+        );
     }
 }

@@ -12,4 +12,6 @@ public interface  JpaPlaybackRepository extends JpaRepository<@NonNull JpaPlayba
     List<JpaPlaybackEntity> getByUserIdAndDate(UUID userId, LocalDate date);
     Optional<JpaPlaybackEntity> getByUserIdAndTutorialIdAndDate(UUID userId, UUID tutorialId, LocalDate date);
     List<JpaPlaybackEntity> getByUserId(UUID userId);
+    Integer countByUserId(UUID userId);
+    Integer countDistinctByUserId(UUID userId);
 }

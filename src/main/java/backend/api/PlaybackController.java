@@ -1,6 +1,7 @@
 package backend.api;
 
 import backend.api.dto.PlaybackDto;
+import backend.api.dto.PlaybackStatsDto;
 import backend.application.PlaybackService;
 import backend.domain.tutorial.TutorialId;
 import backend.domain.user.UserId;
@@ -35,5 +36,11 @@ public class PlaybackController {
     public ResponseEntity<@NonNull Integer> getVideosAmountToday(@AuthenticationPrincipal Jwt jwt){
         UserId userId = new UserId(UUID.fromString(jwt.getSubject()));
         return ResponseEntity.ok(playbackService.getVideosAmountToday(userId));
+    }
+
+    @GetMapping("/me/stats")
+    public PlaybackStatsDto getUserStats(@AuthenticationPrincipal Jwt jwt) {
+        UserId userId = new UserId(UUID.fromString(jwt.getSubject()));
+        return this.playbackService.getPlaybackStatsOfUser(userId);
     }
 }

@@ -14,5 +14,6 @@ public interface PlaybackRepository {
     void save(Playback playback);
     Optional<Playback> findByUserIdAndTutorialIdAndDate(UserId userId, TutorialId tutorialId, LocalDate date);
     int countByUserIdAndDate(UserId userId, LocalDate date);
-    List<Playback> findByUserId(UserId userId);
+    Integer getTotalPlaybacksByUserId(UserId userId);
+    Integer getTotalUniquePlaybacksByUserId(UserId userId);
 }

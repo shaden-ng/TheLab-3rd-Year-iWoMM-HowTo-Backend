@@ -1,12 +1,10 @@
 package backend.api;
 
 import backend.api.dto.UserDto;
-import backend.api.dto.UserStatsDto;
 import backend.application.UserService;
 import backend.domain.exception.NotFoundException;
 import backend.domain.user.User;
 import backend.domain.user.UserId;
-import jakarta.annotation.PostConstruct;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -31,11 +29,5 @@ public class UserController {
         User user = userService.getUser(userId)
                 .orElseThrow(() -> new NotFoundException("User not found"));
         return UserDto.fromDomain(user);
-    }
-
-    @GetMapping("/me/stats")
-    public UserStatsDto getUserStats(@AuthenticationPrincipal Jwt jwt) {
-        UserId userId = new UserId(UUID.fromString(jwt.getSubject()));
-        return this.userService.getUserStats(userId);
     }
 }
