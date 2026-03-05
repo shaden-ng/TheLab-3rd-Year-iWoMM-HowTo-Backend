@@ -7,6 +7,7 @@ import jakarta.persistence.Embeddable;
 import jakarta.persistence.JoinColumn;
 import lombok.NoArgsConstructor;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Embeddable
@@ -26,19 +27,23 @@ public class JpaVideoEmbeddable {
     public static JpaVideoEmbeddable fromDomain(Video video) {
         return new JpaVideoEmbeddable(
                 video.getVideoUrl(),
-                video.getChapters()
-                        .stream()
-                        .map(JpaVideoChapterEmbeddable::fromDomain)
-                        .toList()
+                new ArrayList<>(
+                        video.getChapters()
+                                .stream()
+                                .map(JpaVideoChapterEmbeddable::fromDomain)
+                                .toList() // wrap in ArrayList to make mutable
+                )
         );
     }
 
     public Video toDomain() {
         return new Video(
                 videoUrl,
-                chapters.stream()
-                        .map(JpaVideoChapterEmbeddable::toDomain)
-                        .toList()
+                new ArrayList<>(
+                        chapters.stream()
+                                .map(JpaVideoChapterEmbeddable::toDomain)
+                                .toList()
+                )
         );
     }
 }

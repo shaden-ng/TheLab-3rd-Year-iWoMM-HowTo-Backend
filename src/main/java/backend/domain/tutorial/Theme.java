@@ -6,6 +6,6 @@ public enum Theme {
     CREATIVITEIT,
     AUTO,
     ELEKTRICITEIT,
-    PLUMBER,
+    KEUKEN,
     ANDERE
 }
