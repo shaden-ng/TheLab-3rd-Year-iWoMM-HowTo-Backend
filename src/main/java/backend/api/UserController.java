@@ -1,7 +1,9 @@
 package backend.api;
 
 import backend.api.dto.UserDto;
+import backend.api.dto.UserStatsDto;
 import backend.application.UserService;
+import backend.domain.exception.NotFoundException;
 import backend.domain.user.User;
 import backend.domain.user.UserId;
 import jakarta.annotation.PostConstruct;
@@ -27,7 +29,13 @@ public class UserController {
     public UserDto getCurrentUser(@AuthenticationPrincipal Jwt jwt) {
         UserId userId = new UserId(UUID.fromString(jwt.getSubject()));
         User user = userService.getUser(userId)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new NotFoundException("User not found"));
         return UserDto.fromDomain(user);
+    }
+
+    @GetMapping("/me/stats")
+    public UserStatsDto getUserStats(@AuthenticationPrincipal Jwt jwt) {
+        UserId userId = new UserId(UUID.fromString(jwt.getSubject()));
+        return this.userService.getUserStats(userId);
     }
 }

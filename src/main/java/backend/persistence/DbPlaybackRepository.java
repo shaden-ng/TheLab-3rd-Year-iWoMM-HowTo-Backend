@@ -9,6 +9,7 @@ import backend.persistence.video.JpaPlaybackRepository;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -33,5 +34,12 @@ public class DbPlaybackRepository implements PlaybackRepository {
     @Override
     public int countByUserIdAndDate(UserId userId, LocalDate date) {
         return this.jpaPlaybackRepository.getByUserIdAndDate(userId.id(), date).size();
+    }
+
+    @Override
+    public List<Playback> findByUserId(UserId userId) {
+        return this.jpaPlaybackRepository.getByUserId(userId.id()).stream()
+                .map(JpaPlaybackEntity::toDomain)
+                .toList();
     }
 }

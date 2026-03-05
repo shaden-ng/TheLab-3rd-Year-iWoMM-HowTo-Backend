@@ -11,3 +11,8 @@ grant_type=password&client_id=howto-app&username=testPremium&password=test
 GET http://localhost:8080/api/user/me
 Accept: application/json
 Authorization: Bearer {{token}}
+
+###get current user stats
+GET http://localhost:8080/api/user/me/stats
+Accept: application/json
+Authorization: Bearer {{token}}
