@@ -45,7 +45,8 @@ public class TutorialLikeService {
     public int getUserLikes(UserId userId) {
         return tutorialLikeRepository.countByUserId(userId);
     }
-
+    //this gets amount of likes per tutorial
+    //TODO implement frontend logic to show likes per tutorial
     public int getTutorialLikes(TutorialId tutorialId) {
         return tutorialLikeRepository.countByTutorialId(tutorialId);
     }
