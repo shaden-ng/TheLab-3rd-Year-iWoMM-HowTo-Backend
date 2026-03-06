@@ -23,10 +23,12 @@ import java.util.UUID;
 public class PlaybackService {
     private final PlaybackRepository playbackRepository;
     private final UserService userService;
+    private final TutorialLikeService tutorialLikeService;
 
-    public PlaybackService(PlaybackRepository playbackRepository, UserService userService) {
+    public PlaybackService(PlaybackRepository playbackRepository, UserService userService, TutorialLikeService tutorialLikeService) {
         this.playbackRepository = playbackRepository;
         this.userService = userService;
+        this.tutorialLikeService = tutorialLikeService;
     }
 
     public Playback watchTutorialVideo(UserId userId, TutorialId tutorialId) {
@@ -75,10 +77,11 @@ public class PlaybackService {
     public PlaybackStatsDto getPlaybackStatsOfUser(UserId userId) {
         Integer totalPlaybacks = playbackRepository.getTotalPlaybacksByUserId(userId);
         Integer uniqueTutorials = playbackRepository.getTotalUniquePlaybacksByUserId(userId);
-
+        Integer likes = tutorialLikeService.getUserLikes(userId);
         return new PlaybackStatsDto(
                 totalPlaybacks,
-                uniqueTutorials
+                uniqueTutorials,
+                likes
         );
     }
 }

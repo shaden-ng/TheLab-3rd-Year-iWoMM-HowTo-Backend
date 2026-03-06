@@ -1,0 +1,27 @@
+### get token
+POST http://localhost:8180/realms/howto/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&client_id=howto-app&username=test&password=test
+
+> {%
+    client.global.set("token", response.body.access_token);
+%}
+
+###
+@tutorialId = 00000000-0000-0000-0000-000000000001
+@userId = 33333333-3333-3333-3333-000000000000
+
+### Toggle like
+POST http://localhost:8080/api/tutorial-likes/{{tutorialId}}?userId={{userId}}
+Authorization: Bearer {{token}}
+###
+
+### Check liked
+GET http://localhost:8080/api/tutorial-likes/{{tutorialId}}?userId={{userId}}
+Authorization: Bearer {{token}}
+###
+
+### Toggle again
+POST http://localhost:8080/api/tutorial-likes/{{tutorialId}}?userId={{userId}}
+Authorization: Bearer {{token}}
