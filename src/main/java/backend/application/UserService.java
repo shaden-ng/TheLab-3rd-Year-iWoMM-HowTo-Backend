@@ -1,5 +1,6 @@
 package backend.application;
 
+import backend.domain.exception.NotFoundException;
 import backend.domain.user.User;
 import backend.domain.user.UserId;
 import backend.domain.user.UserRepository;
@@ -24,6 +25,20 @@ public class UserService {
     public User addUser(User user) {
         this.userRepository.save(user);
         return user;
+    }
+    public void updateProfile(UserId userId, String username, String profilePictureUrl) {
+        User user = userRepository.getUser(userId)
+                .orElseThrow(() -> new NotFoundException("User not found"));
+
+        if (username != null) {
+            user.setUsername(username);
+        }
+
+        if (profilePictureUrl != null) {
+            user.setProfilePicture(profilePictureUrl);
+        }
+
+        userRepository.save(user);
     }
 
 }

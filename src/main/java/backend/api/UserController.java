@@ -1,15 +1,15 @@
 package backend.api;
 
+import backend.api.dto.UpdateProfileDto;
 import backend.api.dto.UserDto;
 import backend.application.UserService;
 import backend.domain.exception.NotFoundException;
 import backend.domain.user.User;
 import backend.domain.user.UserId;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 
@@ -30,4 +30,13 @@ public class UserController {
                 .orElseThrow(() -> new NotFoundException("User not found"));
         return UserDto.fromDomain(user);
     }
+
+    @PutMapping("/me")
+    public ResponseEntity<Void> updateProfile(@AuthenticationPrincipal Jwt jwt, @RequestBody UpdateProfileDto updateProfileDto) {
+        UserId userId = new UserId(UUID.fromString(jwt.getSubject()));
+        userService.updateProfile(userId, updateProfileDto.username(), updateProfileDto.profilePicture());
+        return ResponseEntity.ok().build();
+    }
+
+
 }
