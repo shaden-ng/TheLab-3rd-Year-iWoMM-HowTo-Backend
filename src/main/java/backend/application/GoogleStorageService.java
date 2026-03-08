@@ -10,7 +10,6 @@ import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.storage.Storage;
 import com.google.cloud.storage.StorageOptions;
 
-import java.io.FileInputStream;
 import java.io.IOException;
 import java.net.URL;
 import java.util.UUID;
@@ -41,7 +40,9 @@ public class GoogleStorageService {
 
         String uniqueFileName = UUID.randomUUID() + "-" + fileName;
 
-        BlobInfo blobInfo = BlobInfo.newBuilder(bucketName, uniqueFileName).build();
+        BlobInfo blobInfo = BlobInfo.newBuilder(bucketName, uniqueFileName)
+                .setContentType("video/mp4")
+                .build();
 
         URL signedUrl = storage.signUrl(
                 blobInfo,
