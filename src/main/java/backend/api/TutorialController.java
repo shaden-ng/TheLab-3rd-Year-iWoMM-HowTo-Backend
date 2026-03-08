@@ -1,19 +1,18 @@
 package backend.api;
 
-import backend.api.dto.NewTutorialDto;
+import backend.api.dto.SignedUrlDto;
 import backend.api.dto.TutorialDto;
 import backend.api.dto.VideoChapterDto;
 import backend.application.TutorialService;
 import backend.domain.tutorial.Theme;
-import backend.domain.tutorial.Tutorial;
 import backend.domain.tutorial.TutorialId;
 import backend.domain.user.UserId;
 import backend.domain.video.VideoChapter;
 import lombok.NonNull;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.*;
 import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.UUID;
@@ -43,12 +42,12 @@ public class TutorialController {
         return ResponseEntity.ok(chapters.stream().map(VideoChapterDto::fromDomain).toList());
     }
 
-//    @PostMapping("/upload")
-//    public ResponseEntity<@NonNull TutorialDto> uploadVideo(@AuthenticationPrincipal Jwt jwt, @RequestBody NewTutorialDto newTutorialDto){
-//        UserId userId = new UserId(UUID.fromString(jwt.getSubject()));
-////        Tutorial addedTutorial = tutorialService.addTutorial(userId, newTutorialDto);
-//        return ResponseEntity.ok(TutorialDto.fromDomain(addedTutorial));
-//    }
+    @GetMapping("/upload")
+    public ResponseEntity<@NonNull SignedUrlDto> uploadVideo(@AuthenticationPrincipal Jwt jwt, @RequestParam String filename){
+        UserId userId = new UserId(UUID.fromString(jwt.getSubject()));
+        SignedUrlDto signedUrl = tutorialService.getSignedUrl(userId, filename);
+        return ResponseEntity.ok(signedUrl);
+    }
 
     @GetMapping("/themes")
     public ResponseEntity<@NonNull List<Theme>> getAllThemes(){

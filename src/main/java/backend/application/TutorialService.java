@@ -1,20 +1,16 @@
 package backend.application;
 
-import backend.api.dto.NewTutorialDto;
+import backend.api.dto.SignedUrlDto;
 import backend.domain.exception.NotFoundException;
-import backend.domain.exception.UserNotAllowedException;
 import backend.domain.tutorial.Theme;
 import backend.domain.tutorial.Tutorial;
 import backend.domain.tutorial.TutorialId;
 import backend.domain.tutorial.TutorialRepository;
-import backend.domain.user.User;
 import backend.domain.user.UserId;
-import backend.domain.user.roles.Creator;
 import backend.domain.video.Video;
 import backend.domain.video.VideoChapter;
 import backend.persistence.youtube.YouTubeClient;
 import backend.persistence.youtube.YouTubeVideoDetails;
-import lombok.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,13 +25,13 @@ public class TutorialService {
     private final TutorialRepository dbTutorialRepository;
     private final YouTubeClient youTubeClient;
 //    private final UserService userService;
-//    private final GoogleStorageService googleStorageService;
+    private final GoogleStorageService googleStorageService;
 
-    public TutorialService(TutorialRepository dbTutorialRepository, YouTubeClient youTubeClient, UserService userService) {
+    public TutorialService(TutorialRepository dbTutorialRepository, YouTubeClient youTubeClient, GoogleStorageService googleStorageService) {
         this.dbTutorialRepository = dbTutorialRepository;
         this.youTubeClient = youTubeClient;
 //        this.userService = userService;
-//        this.googleStorageService = googleStorageService;
+        this.googleStorageService = googleStorageService;
     }
 
     public List<Tutorial> searchTutorials(String title) {
@@ -83,17 +79,7 @@ public class TutorialService {
         return Arrays.asList(Theme.values());
     }
 
-//    public Tutorial addTutorial(UserId userId, NewTutorialDto newTutorialDto) {
-//        User user = userService.getUser(userId).orElseThrow(() -> new NotFoundException("User Not Found With Id: " +  userId));
-////        googleStorageService.uploadVideo();
-//        if (user.is(Creator.class)) throw new UserNotAllowedException("Adding Tutorial Not Allowed: Creator Role Required");
-//
-//        //TODO upload video to google and use that url to the bucket
-//
-////        user.as(Creator.class).postTutorial();
-//
-////        Video video = new Video(, new ArrayList<>());
-//        Tutorial tutorial = new Tutorial(new TutorialId(UUID.randomUUID()), newTutorialDto.title(), newTutorialDto.description(), newTutorialDto.video(), newTutorialDto.theme() ,newTutorialDto.materials(), false);
-//        dbTutorialRepository.saveTutorial(tutorial);
-//    }
+    public SignedUrlDto getSignedUrl(UserId userId, String filename) { //TODO link to user
+        return googleStorageService.getSignedUrl(filename);
+    }
 }
