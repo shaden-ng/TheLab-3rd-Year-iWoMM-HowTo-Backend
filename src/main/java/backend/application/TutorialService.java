@@ -3,7 +3,6 @@ package backend.application;
 import backend.api.dto.MaterialDto;
 import backend.api.dto.NewTutorialDto;
 import backend.api.dto.SignedUrlDto;
-import backend.api.dto.TutorialDto;
 import backend.domain.exception.NotFoundException;
 import backend.domain.exception.UserNotAllowedException;
 import backend.domain.tutorial.*;
@@ -101,7 +100,7 @@ public class TutorialService {
         List<Material> materials = dto.materials().stream().map(MaterialDto::toDomain).toList();
         Theme theme = Theme.valueOf(dto.theme().toUpperCase());
 
-        Tutorial tutorial = new Tutorial(new TutorialId(UUID.randomUUID()), dto.title(), dto.description(), video, theme, materials, null);
+        Tutorial tutorial = new Tutorial(new TutorialId(UUID.randomUUID()), userId, dto.title(), dto.description(), video, theme, materials, null);
 
         dbTutorialRepository.saveTutorial(tutorial);
 

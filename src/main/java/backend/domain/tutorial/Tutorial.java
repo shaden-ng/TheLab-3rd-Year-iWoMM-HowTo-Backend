@@ -1,5 +1,6 @@
 package backend.domain.tutorial;
 
+import backend.domain.user.UserId;
 import backend.domain.user.roles.Admin;
 import backend.domain.video.Video;
 import jakarta.persistence.ElementCollection;
@@ -14,6 +15,7 @@ import java.util.List;
 @AllArgsConstructor
 public class Tutorial {
     private TutorialId id;
+    private UserId creatorId;
     private String title;
     private String description;
     private Video video;
