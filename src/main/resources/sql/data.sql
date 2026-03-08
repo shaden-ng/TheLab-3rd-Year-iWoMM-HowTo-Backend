@@ -46,14 +46,19 @@ VALUES ('11111111-1111-1111-1111-000000000000', 'abir@gmail.com', 'abir', 'user'
        ('33333333-3333-3333-3333-000000000000', 'test@gmail.com', 'test', 'user',
         'https://t3.ftcdn.net/jpg/04/16/22/80/360_F_416228065_DiEbCnXVdExfMI8q6FfAmGqcHixYLHYP.jpg', 'test'),
        ('44444444-4444-4444-4444-000000000000', 'premium@gmail.com', 'test', 'Premium',
-        'https://t3.ftcdn.net/jpg/04/16/22/80/360_F_416228065_DiEbCnXVdExfMI8q6FfAmGqcHixYLHYP.jpg', 'testPremium');
+        'https://t3.ftcdn.net/jpg/04/16/22/80/360_F_416228065_DiEbCnXVdExfMI8q6FfAmGqcHixYLHYP.jpg', 'testPremium'),
+       ('55555555-5555-5555-5555-000000000000', 'creator@student.kdg.be', 'test', 'creator',
+        'https://t3.ftcdn.net/jpg/04/16/22/80/360_F_416228065_DiEbCnXVdExfMI8q6FfAmGqcHixYLHYP.jpg', 'testCreator'),
+       ('66666666-6666-6666-6666-000000000000', 'admin@kdg.be', 'test', 'admin',
+        'https://t3.ftcdn.net/jpg/04/16/22/80/360_F_416228065_DiEbCnXVdExfMI8q6FfAmGqcHixYLHYP.jpg', 'testAdmin');
 
 INSERT INTO user_roles (user_id, role_name)
-VALUES
-    ('11111111-1111-1111-1111-000000000000', 'RegularUser'),
-    ('22222222-2222-2222-2222-000000000000', 'RegularUser'),
-    ('33333333-3333-3333-3333-000000000000', 'RegularUser'),
-    ('44444444-4444-4444-4444-000000000000', 'PremiumUser');
+VALUES ('11111111-1111-1111-1111-000000000000', 'RegularUser'),
+       ('22222222-2222-2222-2222-000000000000', 'RegularUser'),
+       ('33333333-3333-3333-3333-000000000000', 'RegularUser'),
+       ('44444444-4444-4444-4444-000000000000', 'PremiumUser'),
+       ('55555555-5555-5555-5555-000000000000', 'Creator'),
+       ('66666666-6666-6666-6666-000000000000', 'Admin');
 
 -- -- insert playbacks
 -- -- Seed playbacks for user Abir
