@@ -1,12 +1,15 @@
 package backend.application;
 
+import backend.api.dto.MaterialDto;
+import backend.api.dto.NewTutorialDto;
 import backend.api.dto.SignedUrlDto;
+import backend.api.dto.TutorialDto;
 import backend.domain.exception.NotFoundException;
-import backend.domain.tutorial.Theme;
-import backend.domain.tutorial.Tutorial;
-import backend.domain.tutorial.TutorialId;
-import backend.domain.tutorial.TutorialRepository;
+import backend.domain.exception.UserNotAllowedException;
+import backend.domain.tutorial.*;
+import backend.domain.user.User;
 import backend.domain.user.UserId;
+import backend.domain.user.roles.Creator;
 import backend.domain.video.Video;
 import backend.domain.video.VideoChapter;
 import backend.persistence.youtube.YouTubeClient;
@@ -24,13 +27,13 @@ public class TutorialService {
 
     private final TutorialRepository dbTutorialRepository;
     private final YouTubeClient youTubeClient;
-//    private final UserService userService;
+    private final UserService userService;
     private final GoogleStorageService googleStorageService;
 
-    public TutorialService(TutorialRepository dbTutorialRepository, YouTubeClient youTubeClient, GoogleStorageService googleStorageService) {
+    public TutorialService(TutorialRepository dbTutorialRepository, YouTubeClient youTubeClient, UserService userService, GoogleStorageService googleStorageService) {
         this.dbTutorialRepository = dbTutorialRepository;
         this.youTubeClient = youTubeClient;
-//        this.userService = userService;
+        this.userService = userService;
         this.googleStorageService = googleStorageService;
     }
 
@@ -79,7 +82,29 @@ public class TutorialService {
         return Arrays.asList(Theme.values());
     }
 
-    public SignedUrlDto getSignedUrl(UserId userId, String filename) { //TODO link to user
+    public SignedUrlDto getSignedUrl(UserId userId, String filename) {
+        User user = userService.getUser(userId).orElseThrow(() -> new NotFoundException("User Not Found With Id: " +  userId));
+        if(!user.is(Creator.class)){
+            throw new UserNotAllowedException("Failed to get SignedURL: User doesn't have Creator role.");
+        }
         return googleStorageService.getSignedUrl(filename);
+    }
+
+    public Tutorial addTutorial(UserId userId, NewTutorialDto dto) {
+        User user = userService.getUser(userId).orElseThrow(() -> new NotFoundException("User Not Found With Id: " +  userId));
+        if(!user.is(Creator.class)){
+            throw new UserNotAllowedException("Failed to add Tutorial: User doesn't have Creator role.");
+        }
+
+        // for yt video maybe null is fine but ai video chapters?
+        Video video = new Video(dto.videoUrl(), null);
+        List<Material> materials = dto.materials().stream().map(MaterialDto::toDomain).toList();
+        Theme theme = Theme.valueOf(dto.theme().toUpperCase());
+
+        Tutorial tutorial = new Tutorial(new TutorialId(UUID.randomUUID()), dto.title(), dto.description(), video, theme, materials, null);
+
+        dbTutorialRepository.saveTutorial(tutorial);
+
+        return tutorial;
     }
 }

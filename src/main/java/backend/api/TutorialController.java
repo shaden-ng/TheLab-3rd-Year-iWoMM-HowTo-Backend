@@ -1,10 +1,12 @@
 package backend.api;
 
+import backend.api.dto.NewTutorialDto;
 import backend.api.dto.SignedUrlDto;
 import backend.api.dto.TutorialDto;
 import backend.api.dto.VideoChapterDto;
 import backend.application.TutorialService;
 import backend.domain.tutorial.Theme;
+import backend.domain.tutorial.Tutorial;
 import backend.domain.tutorial.TutorialId;
 import backend.domain.user.UserId;
 import backend.domain.video.VideoChapter;
@@ -42,15 +44,22 @@ public class TutorialController {
         return ResponseEntity.ok(chapters.stream().map(VideoChapterDto::fromDomain).toList());
     }
 
-    @GetMapping("/upload")
+    @GetMapping("/themes")
+    public ResponseEntity<@NonNull List<Theme>> getAllThemes(){
+        return ResponseEntity.ok(tutorialService.getAllThemes());
+    }
+
+    @GetMapping("/signed-url")
     public ResponseEntity<@NonNull SignedUrlDto> uploadVideo(@AuthenticationPrincipal Jwt jwt, @RequestParam String filename){
         UserId userId = new UserId(UUID.fromString(jwt.getSubject()));
         SignedUrlDto signedUrl = tutorialService.getSignedUrl(userId, filename);
         return ResponseEntity.ok(signedUrl);
     }
 
-    @GetMapping("/themes")
-    public ResponseEntity<@NonNull List<Theme>> getAllThemes(){
-        return ResponseEntity.ok(tutorialService.getAllThemes());
+    @PostMapping
+    public ResponseEntity<@NonNull TutorialDto> createTutorial(@AuthenticationPrincipal Jwt jwt, @RequestBody NewTutorialDto dto) {
+        UserId userId = new UserId(UUID.fromString(jwt.getSubject()));
+        Tutorial tutorial = tutorialService.addTutorial(userId, dto);
+        return ResponseEntity.ok(TutorialDto.fromDomain(tutorial));
     }
 }
