@@ -46,7 +46,7 @@ public class GoogleStorageService {
 
         URL signedUrl = storage.signUrl(
                 blobInfo,
-                15, // expires in 15 minutes
+                60, // expires in 60 minutes
                 TimeUnit.MINUTES,
                 Storage.SignUrlOption.httpMethod(HttpMethod.PUT),
                 Storage.SignUrlOption.withContentType() // requires client to set correct Content-Type
