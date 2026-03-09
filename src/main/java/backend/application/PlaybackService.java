@@ -1,5 +1,6 @@
 package backend.application;
 
+import backend.api.dto.PlaybackStatsDto;
 import backend.domain.exception.NotFoundException;
 import backend.domain.tutorial.TutorialId;
 import backend.domain.user.User;
@@ -22,10 +23,12 @@ import java.util.UUID;
 public class PlaybackService {
     private final PlaybackRepository playbackRepository;
     private final UserService userService;
+    private final EngagementService engagementService;
 
-    public PlaybackService(PlaybackRepository playbackRepository, UserService userService) {
+    public PlaybackService(PlaybackRepository playbackRepository, UserService userService, EngagementService engagementService) {
         this.playbackRepository = playbackRepository;
         this.userService = userService;
+        this.engagementService = engagementService;
     }
 
     public Playback watchTutorialVideo(UserId userId, TutorialId tutorialId) {
@@ -35,6 +38,7 @@ public class PlaybackService {
         Optional<Playback> existingPlayback = playbackRepository.findByUserIdAndTutorialIdAndDate(userId, tutorialId, today);
 
         if (existingPlayback.isPresent()) {
+
             return existingPlayback.get();
         }
 
@@ -60,5 +64,24 @@ public class PlaybackService {
         if(user.is(PremiumUser.class)) return -1; // consisting invalid number so that it can be turned into a unlimited symbol
         int watchedVideosAmount = playbackRepository.countByUserIdAndDate(userId, LocalDate.now());
         return RegularUser.MAX_VIDEOS_PER_DAY - watchedVideosAmount;
+    }
+
+//    public Integer getTotalPlaybacks(UserId userId) {
+//        return playbackRepository.getTotalPlaybacksByUserId(userId);
+//    }
+//
+//    public Integer getUniquePlaybacks(UserId userId) {
+//        return playbackRepository.getTotalUniquePlaybacksByUserId(userId);
+//    }
+
+    public PlaybackStatsDto getPlaybackStatsOfUser(UserId userId) {
+        Integer totalPlaybacks = playbackRepository.getTotalPlaybacksByUserId(userId);
+        Integer uniqueTutorials = playbackRepository.getTotalUniquePlaybacksByUserId(userId);
+        Integer likes = engagementService.getUserLikes(userId);
+        return new PlaybackStatsDto(
+                totalPlaybacks,
+                uniqueTutorials,
+                likes
+        );
     }
 }
