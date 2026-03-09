@@ -45,6 +45,4 @@ public class DbPlaybackRepository implements PlaybackRepository {
     public Integer getTotalUniquePlaybacksByUserId(UserId userId) {
         return jpaPlaybackRepository.countDistinctByUserId(userId.id());
     }
-
-
 }

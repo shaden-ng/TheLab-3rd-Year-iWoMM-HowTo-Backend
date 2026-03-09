@@ -13,7 +13,7 @@ grant_type=password&client_id=howto-app&username=test&password=test
 @userId = 33333333-3333-3333-3333-000000000000
 
 ### Toggle like
-POST http://localhost:8080/api/tutorial-likes/{{tutorialId}}?userId={{userId}}
+POST http://localhost:8080/api/engagement/{{tutorialId}}?userId={{userId}}
 Authorization: Bearer {{token}}
 ###
 
