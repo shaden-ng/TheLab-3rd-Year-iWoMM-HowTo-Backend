@@ -1,11 +1,7 @@
 package backend.api;
 
 import backend.api.dto.EngagementDto;
-import backend.api.dto.PlaybackDto;
-import backend.api.dto.TutorialDto;
-import backend.application.PlaybackService;
 import backend.application.EngagementService;
-import backend.domain.tutorial.Engagement;
 import backend.domain.tutorial.TutorialId;
 import backend.domain.user.UserId;
 import org.springframework.http.ResponseEntity;
@@ -20,7 +16,7 @@ import java.util.UUID;
 public class EngagementController {
     private final EngagementService engagementService;
 
-    public EngagementController(EngagementService engagementService, PlaybackService playbackService) {
+    public EngagementController(EngagementService engagementService) {
         this.engagementService = engagementService;
     }
 
@@ -53,10 +49,8 @@ public class EngagementController {
 
     @GetMapping("/{tutorialId}/engagement")
     public ResponseEntity<EngagementDto> getEngagementForTutorial(
-            @PathVariable UUID tutorialId,
-            @AuthenticationPrincipal Jwt jwt
+            @PathVariable UUID tutorialId
     ) {
-        UserId userId = new UserId(UUID.fromString(jwt.getSubject()));
         TutorialId tId =  new TutorialId(tutorialId);
 
         Integer likes = engagementService.getTutorialLikes(tId);
@@ -66,7 +60,8 @@ public class EngagementController {
         return ResponseEntity.ok(engagementDto);
     }
 
-// couldnt get this to work
+//TODO couldnt get this to work
+
 //    @PostMapping("/{tutorialId}/playback")
 //    public ResponseEntity<Void> registerPlayback(@PathVariable UUID tutorialId,
 //                                                 @AuthenticationPrincipal Jwt jwt){
