@@ -91,8 +91,10 @@ public class TutorialService {
 
     public Tutorial addTutorial(UserId userId, NewTutorialDto dto) {
         User user = userService.getUser(userId).orElseThrow(() -> new NotFoundException("User Not Found With Id: " +  userId));
-        if(!user.is(Creator.class)){
-            throw new UserNotAllowedException("Failed to add Tutorial: User doesn't have Creator role.");
+        Creator creator = user.as(Creator.class);
+
+        if (creator == null) {
+            throw new UserNotAllowedException("Failed to add Tutorial: User doesn't have Creator role");
         }
 
         // for yt video maybe null is fine but ai video chapters?
@@ -100,7 +102,8 @@ public class TutorialService {
         List<Material> materials = dto.materials().stream().map(MaterialDto::toDomain).toList();
         Theme theme = Theme.valueOf(dto.theme().toUpperCase());
 
-        Tutorial tutorial = new Tutorial(new TutorialId(UUID.randomUUID()), userId, dto.title(), dto.description(), video, theme, materials, null);
+//        Tutorial tutorial = new Tutorial(new TutorialId(UUID.randomUUID()), userId, dto.title(), dto.description(), video, theme, materials, null);
+        Tutorial tutorial = creator.postTutorial(user.getId(), dto.title(), dto.description(), video, theme, materials);
 
         dbTutorialRepository.saveTutorial(tutorial);
 

@@ -2,7 +2,7 @@
 POST http://localhost:8180/realms/howto/protocol/openid-connect/token
 Content-Type: application/x-www-form-urlencoded
 
-grant_type=password&client_id=howto-app&username=testCreator&password=test
+grant_type=password&client_id=howto-app&username=test&password=test
 
 > {%
     client.global.set("token", response.body.access_token);
@@ -43,10 +43,10 @@ Accept: application/json
 Authorization: Bearer {{token}}
 
 {
-  "title": "testTutorial",
-  "description": "testDescription",
+  "title": "tutorial without materials",
+  "description": "this is a test tutorial without materials",
   "videoUrl": "https://www.youtube.com/watch?v=x2mQmKHgjUI",
-  "theme": "ANDERE",
+  "theme": "CREATIVITEIT",
   "materials": []
 }
 
@@ -64,9 +64,19 @@ Authorization: Bearer {{token}}
   "theme": "ANDERE",
   "materials": [
     {
-      "item": "screw driver",
+      "item": "Nagels",
+      "amount": 32,
+      "url": "https://www.gamma.be/nl/assortiment/gamma-nagel-2-0x20-mm-staal-150-stuks/p/B457966?channable=00c61669640042343537393636cf"
+    },
+    {
+      "item": "Hamer",
       "amount": 1,
-      "url": "sjdbksdbsdsbk"
+      "url": "https://www.bol.com/be/nl/p/zwart-rubberen-hamer-terugslagloze-rubberen-straathamer-stalen-steel-25-centimeter/9300000161072860/?Referrer=BEGOOFS&utm_source=google&utm_medium=free_shopping"
+    },
+    {
+      "item": "Knijptang",
+      "amount": 1,
+      "url": ""
     }
   ]
 }
