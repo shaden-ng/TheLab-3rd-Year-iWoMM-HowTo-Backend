@@ -2,7 +2,7 @@
 POST http://localhost:8180/realms/howto/protocol/openid-connect/token
 Content-Type: application/x-www-form-urlencoded
 
-grant_type=password&client_id=howto-app&username=test&password=test
+grant_type=password&client_id=howto-app&username=testCreator&password=test
 
 > {%
     client.global.set("token", response.body.access_token);
@@ -34,3 +34,39 @@ GET http://localhost:8080/api/tutorials/themes
 Content-Type: application/json
 Accept: application/json
 Authorization: Bearer {{token}}
+
+### add tutorial
+
+POST http://localhost:8080/api/tutorials
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "testTutorial",
+  "description": "testDescription",
+  "videoUrl": "https://www.youtube.com/watch?v=x2mQmKHgjUI",
+  "theme": "ANDERE",
+  "materials": []
+}
+
+### add tutorial with materials
+
+POST http://localhost:8080/api/tutorials
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "testTutorial",
+  "description": "testDescription",
+  "videoUrl": "https://www.youtube.com/watch?v=x2mQmKHgjUI",
+  "theme": "ANDERE",
+  "materials": [
+    {
+      "item": "screw driver",
+      "amount": 1,
+      "url": "sjdbksdbsdsbk"
+    }
+  ]
+}

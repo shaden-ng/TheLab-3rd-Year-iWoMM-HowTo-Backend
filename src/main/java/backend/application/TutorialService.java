@@ -96,7 +96,7 @@ public class TutorialService {
         }
 
         // for yt video maybe null is fine but ai video chapters?
-        Video video = new Video(dto.videoUrl(), null);
+        Video video = new Video(dto.videoUrl(), new ArrayList<>()); // chapters are filled in later
         List<Material> materials = dto.materials().stream().map(MaterialDto::toDomain).toList();
         Theme theme = Theme.valueOf(dto.theme().toUpperCase());
 
