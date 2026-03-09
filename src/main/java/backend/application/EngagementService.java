@@ -1,12 +1,9 @@
 package backend.application;
-
-import backend.domain.exception.NotFoundException;
 import backend.domain.tutorial.TutorialId;
 import backend.domain.tutorial.Engagement;
 import backend.domain.tutorial.EngagementId;
 import backend.domain.tutorial.EngagementRepository;
 import backend.domain.user.UserId;
-import backend.domain.video.PlaybackId;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -49,9 +46,6 @@ public class EngagementService {
     //this gets amount of likes per tutorial
     public int getTutorialLikes(TutorialId tutorialId) {
         return engagementRepository.countByTutorialId(tutorialId);
-    }
-    public Engagement getByTutorialIdAndUserId(TutorialId tutorialId, UserId userId) {
-        return this.engagementRepository.getByTutorialIdAndUserId(tutorialId, userId).orElseThrow(() -> new NotFoundException("Tutorial like not found"));
     }
     public int getTotalPlaybacksByTutorialId(TutorialId tutorialId){
         return engagementRepository.getTotalPlaybacksByTutorialId(tutorialId);

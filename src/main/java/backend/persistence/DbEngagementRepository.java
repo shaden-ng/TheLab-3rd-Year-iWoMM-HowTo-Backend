@@ -8,10 +8,7 @@ import backend.persistence.tutorial.JpaDomainEngagementMapper;
 import backend.persistence.tutorial.JpaEngagementEntity;
 import backend.persistence.tutorial.JpaEngagementRepository;
 import org.springframework.stereotype.Repository;
-
-import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 @Repository
 public class DbEngagementRepository implements EngagementRepository {
@@ -36,11 +33,6 @@ public class DbEngagementRepository implements EngagementRepository {
     @Override
     public void save(Engagement like) {
         jpaEngagementRepository.save(JpaEngagementEntity.fromDomain(like));
-    }
-
-    @Override
-    public List<Engagement> getAllByUserId(UserId userId) {
-        return jpaEngagementRepository.findByUserId(userId.id()).stream().map(jpaDomainEngagementMapper::toDomain).toList();
     }
 
     @Override
