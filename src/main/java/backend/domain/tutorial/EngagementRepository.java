@@ -18,5 +18,7 @@ public interface EngagementRepository {
     int countByTutorialId(TutorialId tutorialId);
     int countByUserId(UserId userId);
     Integer getTotalPlaybacksByTutorialId(TutorialId tutorialId);
+    //TODO remove when not using
 
+    //void registerPlayback(TutorialId tId, UserId userId);
 }

@@ -56,4 +56,9 @@ public class EngagementService {
     public int getTotalPlaybacksByTutorialId(TutorialId tutorialId){
         return engagementRepository.getTotalPlaybacksByTutorialId(tutorialId);
     }
+//TODO remove when i dont got time to fix it
+
+//    public void registerPlayback(TutorialId tId, UserId userId) {
+//        engagementRepository.registerPlayback(tId, userId);
+//    }
 }

@@ -1,6 +1,7 @@
 package backend.api;
 
 import backend.api.dto.EngagementDto;
+import backend.api.dto.PlaybackDto;
 import backend.api.dto.TutorialDto;
 import backend.application.PlaybackService;
 import backend.application.EngagementService;
@@ -64,4 +65,15 @@ public class EngagementController {
         EngagementDto engagementDto = new EngagementDto(likes, views);
         return ResponseEntity.ok(engagementDto);
     }
+
+// couldnt get this to work
+//    @PostMapping("/{tutorialId}/playback")
+//    public ResponseEntity<Void> registerPlayback(@PathVariable UUID tutorialId,
+//                                                 @AuthenticationPrincipal Jwt jwt){
+//        UserId userId = new UserId(UUID.fromString(jwt.getSubject()));
+//        TutorialId tId = new TutorialId(tutorialId);
+//
+//        engagementService.registerPlayback(tId, userId);
+//        return ResponseEntity.ok().build();
+//    }
 }

@@ -4,7 +4,6 @@ import backend.domain.tutorial.TutorialId;
 import backend.domain.tutorial.Engagement;
 import backend.domain.tutorial.EngagementRepository;
 import backend.domain.user.UserId;
-import backend.domain.video.PlaybackId;
 import backend.persistence.tutorial.JpaDomainEngagementMapper;
 import backend.persistence.tutorial.JpaEngagementEntity;
 import backend.persistence.tutorial.JpaEngagementRepository;
@@ -41,7 +40,7 @@ public class DbEngagementRepository implements EngagementRepository {
 
     @Override
     public List<Engagement> getAllByUserId(UserId userId) {
-        return jpaEngagementRepository.findByUserId(userId).stream().map(jpaDomainEngagementMapper::toDomain).toList();
+        return jpaEngagementRepository.findByUserId(userId.id()).stream().map(jpaDomainEngagementMapper::toDomain).toList();
     }
 
     @Override
@@ -56,6 +55,18 @@ public class DbEngagementRepository implements EngagementRepository {
 
     @Override
     public Integer getTotalPlaybacksByTutorialId(TutorialId tutorialId) {
-        return this.jpaEngagementRepository.countTotalPlaybacksByTutorialId(tutorialId.id());
+        return this.jpaEngagementRepository.countByTutorialIdAndPlaybackIdIsNotNull(tutorialId.id());
     }
+    //TODO remove when not needing
+//    @Override
+//    public void registerPlayback(TutorialId tId, UserId userId) {
+//        JpaEngagementEntity playback = new JpaEngagementEntity(
+//                UUID.randomUUID(),
+//                tId.id(),
+//                userId.id(),
+//                UUID.randomUUID()        // playbackid
+//        );
+//
+//        jpaEngagementRepository.save(playback);
+//    }
 }
