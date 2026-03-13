@@ -62,4 +62,11 @@ public class TutorialController {
         Tutorial tutorial = tutorialService.addTutorial(userId, dto);
         return ResponseEntity.ok(TutorialDto.fromDomain(tutorial));
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<@NonNull TutorialDto> getTutorial(@PathVariable String id){
+        TutorialId tutorialId = new TutorialId(UUID.fromString(id));
+        Tutorial tutorial = tutorialService.getTutorial(tutorialId);
+        return ResponseEntity.ok(TutorialDto.fromDomain(tutorial));
+    }
 }

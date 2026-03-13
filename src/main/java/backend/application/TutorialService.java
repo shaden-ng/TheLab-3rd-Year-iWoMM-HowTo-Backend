@@ -102,11 +102,14 @@ public class TutorialService {
         List<Material> materials = dto.materials().stream().map(MaterialDto::toDomain).toList();
         Theme theme = Theme.valueOf(dto.theme().toUpperCase());
 
-//        Tutorial tutorial = new Tutorial(new TutorialId(UUID.randomUUID()), userId, dto.title(), dto.description(), video, theme, materials, null);
         Tutorial tutorial = creator.postTutorial(user.getId(), dto.title(), dto.description(), video, theme, materials);
 
         dbTutorialRepository.saveTutorial(tutorial);
 
         return tutorial;
+    }
+
+    public Tutorial getTutorial(TutorialId tutorialId) {
+        return dbTutorialRepository.getTutorial(tutorialId).orElseThrow(() -> new NotFoundException("Tutorial Not Found With Id: " +  tutorialId));
     }
 }
