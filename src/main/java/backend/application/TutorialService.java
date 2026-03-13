@@ -1,9 +1,14 @@
 package backend.application;
 
+import backend.api.dto.MaterialDto;
+import backend.api.dto.NewTutorialDto;
+import backend.api.dto.SignedUrlDto;
 import backend.domain.exception.NotFoundException;
-import backend.domain.tutorial.Tutorial;
-import backend.domain.tutorial.TutorialId;
-import backend.domain.tutorial.TutorialRepository;
+import backend.domain.exception.UserNotAllowedException;
+import backend.domain.tutorial.*;
+import backend.domain.user.User;
+import backend.domain.user.UserId;
+import backend.domain.user.roles.Creator;
 import backend.domain.video.Video;
 import backend.domain.video.VideoChapter;
 import backend.persistence.youtube.YouTubeClient;
@@ -13,7 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Duration;
 import java.time.LocalTime;
-import java.util.List;
+import java.util.*;
 
 @Service
 @Transactional
@@ -21,10 +26,14 @@ public class TutorialService {
 
     private final TutorialRepository dbTutorialRepository;
     private final YouTubeClient youTubeClient;
+    private final UserService userService;
+    private final GoogleStorageService googleStorageService;
 
-    public TutorialService(TutorialRepository dbTutorialRepository, YouTubeClient youTubeClient) {
+    public TutorialService(TutorialRepository dbTutorialRepository, YouTubeClient youTubeClient, UserService userService, GoogleStorageService googleStorageService) {
         this.dbTutorialRepository = dbTutorialRepository;
         this.youTubeClient = youTubeClient;
+        this.userService = userService;
+        this.googleStorageService = googleStorageService;
     }
 
     public List<Tutorial> searchTutorials(String title) {
@@ -66,5 +75,41 @@ public class TutorialService {
         int minutes = (int) ((seconds % 3600) / 60);
         int secs = (int) (seconds % 60);
         return LocalTime.of(hours, minutes, secs);
+    }
+
+    public List<Theme> getAllThemes() {
+        return Arrays.asList(Theme.values());
+    }
+
+    public SignedUrlDto getSignedUrl(UserId userId, String filename) {
+        User user = userService.getUser(userId).orElseThrow(() -> new NotFoundException("User Not Found With Id: " +  userId));
+        if(!user.is(Creator.class)){
+            throw new UserNotAllowedException("Failed to get SignedURL: User doesn't have Creator role.");
+        }
+        return googleStorageService.getSignedUrl(filename);
+    }
+
+    public Tutorial addTutorial(UserId userId, NewTutorialDto dto) {
+        User user = userService.getUser(userId).orElseThrow(() -> new NotFoundException("User Not Found With Id: " +  userId));
+        Creator creator = user.as(Creator.class);
+
+        if (creator == null) {
+            throw new UserNotAllowedException("Failed to add Tutorial: User doesn't have Creator role");
+        }
+
+        // for yt video maybe null is fine but ai video chapters?
+        Video video = new Video(dto.videoUrl(), new ArrayList<>()); // chapters are filled in later
+        List<Material> materials = dto.materials().stream().map(MaterialDto::toDomain).toList();
+        Theme theme = Theme.valueOf(dto.theme().toUpperCase());
+
+        Tutorial tutorial = creator.postTutorial(user.getId(), dto.title(), dto.description(), video, theme, materials);
+
+        dbTutorialRepository.saveTutorial(tutorial);
+
+        return tutorial;
+    }
+
+    public Tutorial getTutorial(TutorialId tutorialId) {
+        return dbTutorialRepository.getTutorial(tutorialId).orElseThrow(() -> new NotFoundException("Tutorial Not Found With Id: " +  tutorialId));
     }
 }

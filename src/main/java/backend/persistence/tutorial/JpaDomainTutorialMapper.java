@@ -3,6 +3,7 @@ package backend.persistence.tutorial;
 import backend.domain.tutorial.Tutorial;
 import backend.domain.tutorial.TutorialId;
 import backend.domain.user.User;
+import backend.domain.user.UserId;
 import backend.domain.user.UserRepository;
 import backend.domain.user.roles.Admin;
 import org.springframework.stereotype.Component;
@@ -28,6 +29,7 @@ public class JpaDomainTutorialMapper {
 
         return new Tutorial(
                 new TutorialId(entity.getTutorialId()),
+                new UserId(entity.getCreatorId()),
                 entity.getTitle(),
                 entity.getDescription(),
                 entity.getVideo().toDomain(),

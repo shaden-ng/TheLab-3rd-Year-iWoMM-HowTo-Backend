@@ -9,10 +9,11 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 @ValueObject
-public record TutorialDto(UUID id, String title, String description, String videoUrl, Theme theme, List<MaterialDto> materials, boolean isApproved) {
+public record TutorialDto(UUID id, UUID creatorId, String title, String description, String videoUrl, Theme theme, List<MaterialDto> materials, boolean isApproved) {
     public static TutorialDto fromDomain(Tutorial tutorial) {
         return new TutorialDto(
                 tutorial.getId().id(),
+                tutorial.getCreatorId().id(),
                 tutorial.getTitle(),
                 tutorial.getDescription(),
                 tutorial.getVideo().getVideoUrl(),

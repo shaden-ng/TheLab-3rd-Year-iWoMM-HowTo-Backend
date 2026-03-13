@@ -22,6 +22,7 @@ import java.util.UUID;
 public class JpaTutorialEntity {
     @Id
     private UUID tutorialId;
+    private UUID creatorId;
     private String title;
     private String description;
     @Embedded
@@ -41,6 +42,7 @@ public class JpaTutorialEntity {
 
         return new JpaTutorialEntity(
                 tutorial.getId().id(),
+                tutorial.getCreatorId().id(),
                 tutorial.getTitle(),
                 tutorial.getDescription(),
                 JpaVideoEmbeddable.fromDomain(tutorial.getVideo()),

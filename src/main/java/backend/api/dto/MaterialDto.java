@@ -12,4 +12,12 @@ public record MaterialDto(String item, String url, double amount) {
                 material.getAmount()
         );
     }
+
+    public Material toDomain() {
+        return new Material(
+                item,
+                url,
+                amount
+        );
+    }
 }
