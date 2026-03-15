@@ -8,6 +8,8 @@ import backend.domain.user.UserId;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Optional;
+
 @Service
 @Transactional
 public class RequestService {
@@ -21,7 +23,7 @@ public class RequestService {
         dbRequestRepository.saveRequest(request);
     }
 
-    public Request getRequest(UserId userId, RequestType requestType) {
-       return dbRequestRepository.getRequest(userId, requestType).orElseThrow(() -> new NotFoundException(requestType + " Request Not Found For User: " + userId ));
+    public Optional<Request> getRequest(UserId userId, RequestType requestType) {
+       return dbRequestRepository.getRequest(userId, requestType);
     }
 }

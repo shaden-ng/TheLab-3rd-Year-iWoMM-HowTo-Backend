@@ -1,7 +1,6 @@
 package backend.persistence;
 
 import backend.domain.request.Request;
-import backend.domain.request.RequestId;
 import backend.domain.request.RequestRepository;
 import backend.domain.request.RequestType;
 import backend.domain.user.UserId;

@@ -16,13 +16,4 @@ public class Request {
     public void approve(UserId adminUserId){
         this.approvedBy = adminUserId;
     }
-
-    private boolean isValidRequestType(String type) {
-        for (RequestType rt : RequestType.values()) {
-            if (rt.name().equalsIgnoreCase(type)) {
-                return true;
-            }
-        }
-        return false;
-    }
 }

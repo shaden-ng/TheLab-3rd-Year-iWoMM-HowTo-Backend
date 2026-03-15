@@ -28,8 +28,8 @@
             return this.userRepository.getUser(userId);
         }
 
-        public User addUser(User user) {
-            this.userRepository.save(user);
+        public User saveUser(User user) {
+            userRepository.save(user);
             return user;
         }
 
@@ -49,7 +49,7 @@
         }
 
         public void sendRequest(UserId userId, String type) {
-            if (!isValidRequestType(type)) {
+            if (isNotValidRequestType(type)) {
                 throw new NotFoundException("RequestType Not Found With Name: " + type);
             }
 
@@ -58,12 +58,12 @@
             requestService.saveRequest(request);
         }
 
-        private boolean isValidRequestType(String type) {
+        public boolean isNotValidRequestType(String type) { //public so can reuse in admin service
             for (RequestType rt : RequestType.values()) {
                 if (rt.name().equalsIgnoreCase(type)) {
-                    return true;
+                    return false;
                 }
             }
-            return false;
+            return true;
         }
     }

@@ -4,7 +4,6 @@ import backend.api.dto.UpdateProfileDto;
 import backend.api.dto.UserDto;
 import backend.application.UserService;
 import backend.domain.exception.NotFoundException;
-import backend.domain.request.RequestType;
 import backend.domain.user.User;
 import backend.domain.user.UserId;
 import lombok.NonNull;
@@ -41,7 +40,7 @@ public class UserController {
     }
 
     @PostMapping("/request/{type}")
-    public ResponseEntity<@NonNull Void> sendPremiumRequest(@AuthenticationPrincipal Jwt jwt, @PathVariable String type) {
+    public ResponseEntity<@NonNull Void> sendRequest(@AuthenticationPrincipal Jwt jwt, @PathVariable String type) {
         UserId userId = new UserId(UUID.fromString(jwt.getSubject()));
         userService.sendRequest(userId, type);
         return ResponseEntity.ok().build();

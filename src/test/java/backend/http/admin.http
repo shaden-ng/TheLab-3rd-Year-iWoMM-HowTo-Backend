@@ -1,0 +1,14 @@
+### get token
+POST http://localhost:8180/realms/howto/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&client_id=howto-app&username=testAdmin&password=test
+
+> {%
+    client.global.set("token", response.body.access_token);
+%}
+
+### accept premium
+POST http://localhost:8080/api/admin/request/accept/33333333-3333-3333-3333-000000000000/creator
+Accept: application/json
+Authorization: Bearer {{token}}

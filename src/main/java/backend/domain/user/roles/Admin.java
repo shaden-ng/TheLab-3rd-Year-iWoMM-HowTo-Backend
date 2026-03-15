@@ -15,15 +15,7 @@ public class Admin extends Role {
 
     }
 
-    public void approvePremium(Request request, User user) {
-        approveRoleRequest(request, user, RequestType.PREMIUM, new PremiumUser());
-    }
-
-    public void approveCreator(Request request, User user) {
-        approveRoleRequest(request, user, RequestType.CREATOR, new Creator());
-    }
-
-    private void approveRoleRequest(Request request, User user, RequestType expectedType, Role newRole) {
+    public void approveRoleRequest(Request request, User user, RequestType expectedType, Role newRole) {
         // Validate request type
         if (request.getRequestType() != expectedType) {
             throw new UserNotAllowedException("This request is not a " + expectedType + " request");
