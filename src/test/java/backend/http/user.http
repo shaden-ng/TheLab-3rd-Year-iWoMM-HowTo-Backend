@@ -7,12 +7,13 @@ grant_type=password&client_id=howto-app&username=test&password=test
 > {%
     client.global.set("token", response.body.access_token);
 %}
-###get current user test
+
+### get current user test
 GET http://localhost:8080/api/user/me
 Accept: application/json
 Authorization: Bearer {{token}}
 
-###get current user stats
+### get current user stats
 GET http://localhost:8080/api/playbacks/me/stats
 Accept: application/json
 Authorization: Bearer {{token}}

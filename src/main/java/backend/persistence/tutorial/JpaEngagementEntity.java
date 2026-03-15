@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 import java.util.UUID;
 
 @Entity
-@Table(name = "engagement", uniqueConstraints = @UniqueConstraint(columnNames = {"tutorialId", "userId", "playbackId"}))
+@Table(name = "engagements", uniqueConstraints = @UniqueConstraint(columnNames = {"tutorialId", "userId", "playbackId"}))
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor
