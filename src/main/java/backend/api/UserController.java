@@ -6,6 +6,7 @@ import backend.application.UserService;
 import backend.domain.exception.NotFoundException;
 import backend.domain.user.User;
 import backend.domain.user.UserId;
+import lombok.NonNull;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -32,11 +33,16 @@ public class UserController {
     }
 
     @PutMapping("/me")
-    public ResponseEntity<Void> updateProfile(@AuthenticationPrincipal Jwt jwt, @RequestBody UpdateProfileDto updateProfileDto) {
+    public ResponseEntity<@NonNull Void> updateProfile(@AuthenticationPrincipal Jwt jwt, @RequestBody UpdateProfileDto updateProfileDto) {
         UserId userId = new UserId(UUID.fromString(jwt.getSubject()));
         userService.updateProfile(userId, updateProfileDto.username(), updateProfileDto.profilePicture());
         return ResponseEntity.ok().build();
     }
 
-
+    @PostMapping("/request/{type}")
+    public ResponseEntity<@NonNull Void> sendRequest(@AuthenticationPrincipal Jwt jwt, @PathVariable String type) {
+        UserId userId = new UserId(UUID.fromString(jwt.getSubject()));
+        userService.sendRequest(userId, type);
+        return ResponseEntity.ok().build();
+    }
 }
