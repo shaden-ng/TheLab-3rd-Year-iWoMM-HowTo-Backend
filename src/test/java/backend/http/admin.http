@@ -9,6 +9,12 @@ grant_type=password&client_id=howto-app&username=testAdmin&password=test
 %}
 
 ### accept premium
+POST http://localhost:8080/api/admin/request/accept/33333333-3333-3333-3333-000000000000/premium
+Accept: application/json
+Authorization: Bearer {{token}}
+
+
+### accept creator
 POST http://localhost:8080/api/admin/request/accept/33333333-3333-3333-3333-000000000000/creator
 Accept: application/json
 Authorization: Bearer {{token}}
