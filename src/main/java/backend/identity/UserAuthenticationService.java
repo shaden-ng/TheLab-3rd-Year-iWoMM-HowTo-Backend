@@ -8,7 +8,6 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.swing.*;
 import java.util.ArrayList;
 import java.util.UUID;
 
@@ -36,6 +35,6 @@ public class UserAuthenticationService {
 
         User user = new User(userId,username, email, firstName, lastName, User.DEFAULT_PROFILE_PICTURE, new ArrayList<>());
         user.addRole(new RegularUser());
-        return userService.addUser(user);
+        return userService.saveUser(user);
     }
 }
