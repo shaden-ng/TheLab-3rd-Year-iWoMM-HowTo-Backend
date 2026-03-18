@@ -10,7 +10,7 @@ grant_type=password&client_id=howto-app&username=testCreator&password=test
 
 ### search tutorial
 
-GET http://localhost:8080/api/tutorials/search?query=wiel%20verwisselen
+GET http://localhost:8080/api/tutorials/search?query=naaien
 Content-Type: application/json
 Accept: application/json
 Authorization: Bearer {{token}}

@@ -1,8 +1,6 @@
 package backend.persistence.tutorial;
 
-import backend.api.dto.TutorialDto;
 import backend.domain.tutorial.Theme;
-import backend.domain.tutorial.Tutorial;
 import org.jspecify.annotations.NonNull;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;

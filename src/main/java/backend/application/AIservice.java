@@ -1,7 +1,6 @@
 package backend.application;
 
 import backend.api.dto.AIResultsDto;
-import backend.domain.tutorial.Tutorial;
 import lombok.NonNull;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.core.ParameterizedTypeReference;
@@ -19,7 +18,7 @@ public class AIservice {
 
     private final RestClient restClient;
 
-    public AIservice(@Qualifier("externalApi") RestClient restClient, RestClient restClient1) {
+    public AIservice(@Qualifier("externalApi") RestClient restClient1) {
         this.restClient = restClient1;
     }
 
