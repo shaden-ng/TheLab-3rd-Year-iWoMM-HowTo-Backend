@@ -24,14 +24,6 @@ public class DbTutorialRepository implements TutorialRepository {
     }
 
     @Override
-    public List<Tutorial> searchTutorials(String title) {
-        return jpaTutorialRepository.findByTitleContainingIgnoreCase(title)
-                .stream()
-                .map(mapper::toDomain)
-                .toList();
-    }
-
-    @Override
     public Optional<Tutorial> getTutorial(TutorialId tutorialId) {
         return jpaTutorialRepository.findById(tutorialId.id()).map(mapper::toDomain);
     }
