@@ -11,8 +11,6 @@ import java.util.UUID;
 
 @Repository
 public interface JpaTutorialRepository extends JpaRepository<@NonNull JpaTutorialEntity,@NonNull UUID> {
-    List<JpaTutorialEntity> findByTitleContainingIgnoreCase(String title);
-
     Optional<JpaTutorialEntity> findByVideo_VideoUrl(String videoVideoUrl);
 
     Optional<List<JpaTutorialEntity>> findByTheme(Theme theme);
