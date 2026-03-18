@@ -1,8 +1,6 @@
 package backend.application;
 
-import backend.api.dto.MaterialDto;
-import backend.api.dto.NewTutorialDto;
-import backend.api.dto.SignedUrlDto;
+import backend.api.dto.*;
 import backend.domain.exception.NotFoundException;
 import backend.domain.exception.UserNotAllowedException;
 import backend.domain.tutorial.*;
@@ -15,7 +13,6 @@ import backend.persistence.youtube.YouTubeClient;
 import backend.persistence.youtube.YouTubeVideoDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.time.Duration;
 import java.time.LocalTime;
 import java.util.*;
@@ -28,16 +25,52 @@ public class TutorialService {
     private final YouTubeClient youTubeClient;
     private final UserService userService;
     private final GoogleStorageService googleStorageService;
+    private final AIservice aiService;
 
-    public TutorialService(TutorialRepository dbTutorialRepository, YouTubeClient youTubeClient, UserService userService, GoogleStorageService googleStorageService) {
+    public TutorialService(TutorialRepository dbTutorialRepository, YouTubeClient youTubeClient, UserService userService, GoogleStorageService googleStorageService, AIservice aiService) {
         this.dbTutorialRepository = dbTutorialRepository;
         this.youTubeClient = youTubeClient;
         this.userService = userService;
         this.googleStorageService = googleStorageService;
+        this.aiService = aiService;
     }
 
-    public List<Tutorial> searchTutorials(String title) {
-        return dbTutorialRepository.searchTutorials(title);
+    //helper method
+    private String normalizeUrl(String url) {
+        String clean = url.split("&")[0]; // remove params like &t=
+
+        // ensure consistent domain
+        if (clean.contains("youtube.com") && !clean.contains("www.youtube.com")) {
+            clean = clean.replace("youtube.com", "www.youtube.com");
+        }
+
+        return clean;
+    }
+
+    public SearchResponseDto searchTutorials(String query) {
+        List<AIResultsDto> aiResults = aiService.searchAI(query);
+
+        if (aiResults.isEmpty()){
+            return new SearchResponseDto(List.of(), null);
+        }
+
+        List<Tutorial> tutorials = new ArrayList<>();
+        AIResultsDto aiResult = aiResults.getFirst();
+        if (aiResults.size() >= 2) {
+            for (AIResultsDto result : aiResults.subList(1, aiResults.size())) {
+                String url = normalizeUrl(result.video());
+                Optional<Tutorial> tutorial = dbTutorialRepository.getTutorialByURL(url);
+                System.out.println("normalized AI video URL: " + url);
+                tutorial.ifPresent(tutorials::add);
+            }
+        }  else {
+            String url = normalizeUrl(aiResult.video());
+            Theme theme = dbTutorialRepository.getTutorialByURL(url).map(Tutorial::getTheme).orElse(null);
+            tutorials = dbTutorialRepository.getTutorialsByTheme(theme).orElseThrow(() -> new NotFoundException("Tutorial not found"));
+        }
+
+        List<TutorialDto> tutorialDtos = tutorials.stream().map(TutorialDto::fromDomain).toList();
+        return new SearchResponseDto(tutorialDtos, aiResult);
     }
 
     public List<VideoChapter> getVideoChapters(TutorialId tutorialId) {
@@ -106,6 +139,10 @@ public class TutorialService {
 
         dbTutorialRepository.saveTutorial(tutorial);
 
+        //index video whenever it gets saved in backend database
+        if (tutorial.getVideo() != null && tutorial.getVideo().getVideoUrl() != null) {
+            aiService.indexVideo(tutorial.getVideo().getVideoUrl(), tutorial.getTitle(), tutorial.getDescription());
+        }
         return tutorial;
     }
 
