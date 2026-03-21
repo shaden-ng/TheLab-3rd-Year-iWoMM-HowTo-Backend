@@ -55,21 +55,36 @@ public class TutorialService {
         }
 
         List<Tutorial> tutorials = new ArrayList<>();
-        AIResultsDto aiResult = aiResults.getFirst();
+        AIResultsDto rawAiResult = aiResults.getFirst();
+
+        String aiUrl = normalizeUrl(rawAiResult.video());
+
+        Tutorial aiTutorial = dbTutorialRepository.getTutorialByURL(aiUrl)
+                .orElseThrow(() -> new NotFoundException("AI tutorial not found"));
+
+        AIResultsDto aiResult = new AIResultsDto(
+                rawAiResult.text(),
+                rawAiResult.timestamp(),
+                rawAiResult.video(),
+                aiTutorial.getId().id()
+        );
+
         if (aiResults.size() >= 2) {
-            for (AIResultsDto result : aiResults.subList(1, aiResults.size())) {
-                String url = normalizeUrl(result.video());
-                Optional<Tutorial> tutorial = dbTutorialRepository.getTutorialByURL(url);
-                System.out.println("normalized AI video URL: " + url);
-                tutorial.ifPresent(tutorials::add);
+                for (AIResultsDto result : aiResults.subList(1, aiResults.size())) {
+                    String url = normalizeUrl(result.video());
+                    Optional<Tutorial> tutorial = dbTutorialRepository.getTutorialByURL(url);
+                    tutorial.ifPresent(tutorials::add);
+                }
             }
-        }  else {
-            String url = normalizeUrl(aiResult.video());
-            Theme theme = dbTutorialRepository.getTutorialByURL(url).map(Tutorial::getTheme).orElse(null);
+          else {
+
+            Theme theme = dbTutorialRepository.getTutorialByURL(aiUrl).map(Tutorial::getTheme).orElse(null);
             tutorials = dbTutorialRepository.getTutorialsByTheme(theme).orElseThrow(() -> new NotFoundException("Tutorial not found"));
         }
 
         List<TutorialDto> tutorialDtos = tutorials.stream().map(TutorialDto::fromDomain).toList();
+        System.out.println("Found tutorials: " + tutorials.size());
+        System.out.println("AI result: " + aiResult);
         return new SearchResponseDto(tutorialDtos, aiResult);
     }
 
