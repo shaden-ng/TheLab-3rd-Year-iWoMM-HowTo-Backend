@@ -1,9 +1,6 @@
 package backend.api;
 
-import backend.api.dto.NewTutorialDto;
-import backend.api.dto.SignedUrlDto;
-import backend.api.dto.TutorialDto;
-import backend.api.dto.VideoChapterDto;
+import backend.api.dto.*;
 import backend.application.TutorialService;
 import backend.domain.tutorial.Theme;
 import backend.domain.tutorial.Tutorial;
@@ -29,13 +26,10 @@ public class TutorialController {
     }
 
     @GetMapping("/search")
-    public ResponseEntity<@NonNull List<TutorialDto>> searchTutorials(@RequestParam String title) {
-        List<TutorialDto> dtos = tutorialService.searchTutorials(title)
-                .stream()
-                .map(TutorialDto::fromDomain)
-                .toList();
+    public ResponseEntity<@NonNull SearchResponseDto> searchTutorials(@RequestParam String query) {
 
-        return ResponseEntity.ok(dtos);
+        SearchResponseDto response = tutorialService.searchTutorials(query);
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping("/{id}/video-chapters")
