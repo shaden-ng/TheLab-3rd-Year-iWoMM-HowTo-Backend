@@ -38,11 +38,11 @@
                     .orElseThrow(() -> new NotFoundException("User not found"));
 
             if (username != null) {
-                user.setUsername(username);
+                user.updateUsername(username);
             }
 
             if (profilePictureUrl != null) {
-                user.setProfilePicture(profilePictureUrl);
+                user.updateProfilePicture(profilePictureUrl);
             }
 
             userRepository.save(user);
