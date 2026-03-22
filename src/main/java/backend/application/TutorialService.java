@@ -63,13 +63,6 @@ public class TutorialService {
                 .orElseThrow(() -> new NotFoundException("AI tutorial not found"));
 
         TutorialDto aiTutorialDto = TutorialDto.fromDomain(aiTutorial);
-//        AIResultsDto aiResult = new AIResultsDto(
-//                rawAiResult.text(),
-//                rawAiResult.timestamp(),
-//                rawAiResult.video(),
-//                aiTutorial.getId().id()
-//        );
-
 
         if (aiResults.size() >= 2) {
                 for (AIResultsDto result : aiResults.subList(1, aiResults.size())) {
