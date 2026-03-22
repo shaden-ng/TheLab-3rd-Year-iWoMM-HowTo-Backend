@@ -27,7 +27,6 @@ public class TutorialController {
 
     @GetMapping("/search")
     public ResponseEntity<@NonNull SearchResponseDto> searchTutorials(@RequestParam String query) {
-
         SearchResponseDto response = tutorialService.searchTutorials(query);
         return ResponseEntity.ok(response);
     }

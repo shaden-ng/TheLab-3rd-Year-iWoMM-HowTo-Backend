@@ -62,12 +62,14 @@ public class TutorialService {
         Tutorial aiTutorial = dbTutorialRepository.getTutorialByURL(aiUrl)
                 .orElseThrow(() -> new NotFoundException("AI tutorial not found"));
 
-        AIResultsDto aiResult = new AIResultsDto(
-                rawAiResult.text(),
-                rawAiResult.timestamp(),
-                rawAiResult.video(),
-                aiTutorial.getId().id()
-        );
+        TutorialDto aiTutorialDto = TutorialDto.fromDomain(aiTutorial);
+//        AIResultsDto aiResult = new AIResultsDto(
+//                rawAiResult.text(),
+//                rawAiResult.timestamp(),
+//                rawAiResult.video(),
+//                aiTutorial.getId().id()
+//        );
+
 
         if (aiResults.size() >= 2) {
                 for (AIResultsDto result : aiResults.subList(1, aiResults.size())) {
@@ -84,8 +86,8 @@ public class TutorialService {
 
         List<TutorialDto> tutorialDtos = tutorials.stream().map(TutorialDto::fromDomain).toList();
         System.out.println("Found tutorials: " + tutorials.size());
-        System.out.println("AI result: " + aiResult);
-        return new SearchResponseDto(tutorialDtos, aiResult);
+        System.out.println("AI result: " + aiTutorialDto);
+        return new SearchResponseDto(tutorialDtos, aiTutorialDto);
     }
 
     public List<VideoChapter> getVideoChapters(TutorialId tutorialId) {
