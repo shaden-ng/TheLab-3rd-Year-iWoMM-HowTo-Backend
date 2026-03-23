@@ -7,12 +7,10 @@ import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.Setter;
 
 import java.util.List;
 
 @Getter
-@Setter
 @AllArgsConstructor
 public class Tutorial {
     private TutorialId id;

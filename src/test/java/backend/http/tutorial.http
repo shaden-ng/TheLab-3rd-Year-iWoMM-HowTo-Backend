@@ -83,7 +83,7 @@ Authorization: Bearer {{token}}
 
 ### get tutorial
 
-GET http://localhost:8080/api/tutorials/00000000-0000-0000-0000-000000000005
+GET http://localhost:8080/api/tutorials/00000000-0000-0000-0000-000000000003
 Content-Type: application/json
 Accept: application/json
 Authorization: Bearer {{token}}
