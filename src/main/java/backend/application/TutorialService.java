@@ -24,14 +24,12 @@ public class TutorialService {
     private final TutorialRepository dbTutorialRepository;
     private final YouTubeClient youTubeClient;
     private final UserService userService;
-    private final GoogleStorageService googleStorageService;
     private final AIservice aiService;
 
-    public TutorialService(TutorialRepository dbTutorialRepository, YouTubeClient youTubeClient, UserService userService, GoogleStorageService googleStorageService, AIservice aiService) {
+    public TutorialService(TutorialRepository dbTutorialRepository, YouTubeClient youTubeClient, UserService userService, AIservice aiService) {
         this.dbTutorialRepository = dbTutorialRepository;
         this.youTubeClient = youTubeClient;
         this.userService = userService;
-        this.googleStorageService = googleStorageService;
         this.aiService = aiService;
     }
 

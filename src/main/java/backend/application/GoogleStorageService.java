@@ -12,7 +12,6 @@ import com.google.cloud.storage.StorageOptions;
 
 import java.io.IOException;
 import java.net.URL;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
