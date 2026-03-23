@@ -5,6 +5,7 @@ import backend.domain.exception.NotFoundException;
 import backend.domain.tutorial.TutorialId;
 import backend.domain.user.User;
 import backend.domain.user.UserId;
+import backend.domain.user.roles.Creator;
 import backend.domain.user.roles.PremiumUser;
 import backend.domain.user.roles.RegularUser;
 import backend.domain.video.Playback;
@@ -61,18 +62,10 @@ public class PlaybackService {
 
     public Integer getVideosAmountToday(UserId userId) {
         User user = userService.getUser(userId).orElseThrow(() -> new NotFoundException("User Not Found with id: " + userId.id()));
-        if(user.is(PremiumUser.class)) return -1; // consisting invalid number so that it can be turned into a unlimited symbol
+        if(user.is(PremiumUser.class) || user.is(Creator.class)) return -1; // consisting invalid number so that it can be turned into a unlimited symbol
         int watchedVideosAmount = playbackRepository.countByUserIdAndDate(userId, LocalDate.now());
         return RegularUser.MAX_VIDEOS_PER_DAY - watchedVideosAmount;
     }
-
-//    public Integer getTotalPlaybacks(UserId userId) {
-//        return playbackRepository.getTotalPlaybacksByUserId(userId);
-//    }
-//
-//    public Integer getUniquePlaybacks(UserId userId) {
-//        return playbackRepository.getTotalUniquePlaybacksByUserId(userId);
-//    }
 
     public PlaybackStatsDto getPlaybackStatsOfUser(UserId userId) {
         Integer totalPlaybacks = playbackRepository.getTotalPlaybacksByUserId(userId);
