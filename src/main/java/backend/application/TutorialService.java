@@ -124,14 +124,6 @@ public class TutorialService {
         return Arrays.asList(Theme.values());
     }
 
-    public SignedUrlDto getSignedUrl(UserId userId, String filename) {
-        User user = userService.getUser(userId).orElseThrow(() -> new NotFoundException("User Not Found With Id: " +  userId));
-        if(!user.is(Creator.class)){
-            throw new UserNotAllowedException("Failed to get SignedURL: User doesn't have Creator role.");
-        }
-        return googleStorageService.getSignedUrl(filename);
-    }
-
     public Tutorial addTutorial(UserId userId, NewTutorialDto dto) {
         User user = userService.getUser(userId).orElseThrow(() -> new NotFoundException("User Not Found With Id: " +  userId));
         Creator creator = user.as(Creator.class);

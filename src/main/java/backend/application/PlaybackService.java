@@ -70,7 +70,7 @@ public class PlaybackService {
     public PlaybackStatsDto getPlaybackStatsOfUser(UserId userId) {
         Integer totalPlaybacks = playbackRepository.getTotalPlaybacksByUserId(userId);
         Integer uniqueTutorials = playbackRepository.getTotalUniquePlaybacksByUserId(userId);
-        Integer likes = engagementService.getUserLikes(userId);
+        int likes = engagementService.getUserLikes(userId);
         return new PlaybackStatsDto(
                 totalPlaybacks,
                 uniqueTutorials,

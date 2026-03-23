@@ -42,13 +42,6 @@ public class TutorialController {
         return ResponseEntity.ok(tutorialService.getAllThemes());
     }
 
-    @GetMapping("/signed-url")
-    public ResponseEntity<@NonNull SignedUrlDto> uploadVideo(@AuthenticationPrincipal Jwt jwt, @RequestParam String filename){
-        UserId userId = new UserId(UUID.fromString(jwt.getSubject()));
-        SignedUrlDto signedUrl = tutorialService.getSignedUrl(userId, filename);
-        return ResponseEntity.ok(signedUrl);
-    }
-
     @PostMapping
     public ResponseEntity<@NonNull TutorialDto> createTutorial(@AuthenticationPrincipal Jwt jwt, @RequestBody NewTutorialDto dto) {
         UserId userId = new UserId(UUID.fromString(jwt.getSubject()));
