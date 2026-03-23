@@ -62,4 +62,14 @@ public class TutorialController {
         Tutorial tutorial = tutorialService.getTutorial(tutorialId);
         return ResponseEntity.ok(TutorialDto.fromDomain(tutorial));
     }
+
+    @GetMapping("/mine")
+    public ResponseEntity<@NonNull List<TutorialDto>> getTutorialsByCreator(@AuthenticationPrincipal Jwt jwt){
+        UserId userId = new UserId(UUID.fromString(jwt.getSubject()));
+        List<Tutorial> tutorials = tutorialService.getTutorialsByCreator(userId);
+        List<TutorialDto> tutorialDtos = tutorials.stream()
+                .map(TutorialDto::fromDomain)
+                .toList();
+        return ResponseEntity.ok(tutorialDtos);
+    }
 }

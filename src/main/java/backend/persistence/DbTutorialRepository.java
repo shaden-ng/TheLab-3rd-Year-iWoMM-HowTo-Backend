@@ -1,8 +1,10 @@
 package backend.persistence;
+
 import backend.domain.tutorial.Theme;
 import backend.domain.tutorial.Tutorial;
 import backend.domain.tutorial.TutorialId;
 import backend.domain.tutorial.TutorialRepository;
+import backend.domain.user.UserId;
 import backend.persistence.tutorial.JpaDomainTutorialMapper;
 import backend.persistence.tutorial.JpaTutorialEntity;
 import backend.persistence.tutorial.JpaTutorialRepository;
@@ -10,6 +12,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Repository
@@ -44,5 +47,10 @@ public class DbTutorialRepository implements TutorialRepository {
                 .map(entities -> entities.stream()         // Convert List<JpaTutorialEntity> to Stream<JpaTutorialEntity>
                         .map(mapper::toDomain)                  // Map each entity to Tutorial
                         .collect(Collectors.toList()));         // Collect the results back into a List<Tutorial>
+    }
+
+    @Override
+    public Optional<List<Tutorial>> getAllTutorialsByCreator(UserId creatorId) {
+        return jpaTutorialRepository.getAllByCreatorId(creatorId.id()).map(entities -> entities.stream().map(mapper::toDomain).collect(Collectors.toList()));
     }
 }

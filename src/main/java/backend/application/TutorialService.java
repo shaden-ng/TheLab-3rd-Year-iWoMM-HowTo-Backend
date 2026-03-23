@@ -159,4 +159,15 @@ public class TutorialService {
     public Tutorial getTutorial(TutorialId tutorialId) {
         return dbTutorialRepository.getTutorial(tutorialId).orElseThrow(() -> new NotFoundException("Tutorial Not Found With Id: " +  tutorialId));
     }
+
+    public List<Tutorial> getTutorialsByCreator(UserId userId) {
+        User user = userService.getUser(userId).orElseThrow(() -> new NotFoundException("User Not Found With Id: " +  userId));
+        Creator creator = user.as(Creator.class);
+
+        if (creator == null) {
+            throw new UserNotAllowedException("Failed to Get Tutorials: User doesn't have Creator role");
+        }
+
+        return dbTutorialRepository.getAllTutorialsByCreator(userId).orElseThrow(() ->  new NotFoundException("Tutorials Not Found By Creator Id: " +  userId));
+    }
 }

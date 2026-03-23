@@ -1,6 +1,7 @@
 package backend.persistence.tutorial;
 
 import backend.domain.tutorial.Theme;
+import backend.domain.tutorial.Tutorial;
 import org.jspecify.annotations.NonNull;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
@@ -14,4 +15,6 @@ public interface JpaTutorialRepository extends JpaRepository<@NonNull JpaTutoria
     Optional<JpaTutorialEntity> findByVideo_VideoUrl(String videoVideoUrl);
 
     Optional<List<JpaTutorialEntity>> findByTheme(Theme theme);
+
+    Optional<List<JpaTutorialEntity>> getAllByCreatorId(UUID creatorId);
 }
