@@ -12,14 +12,6 @@ public class Engagement {
     private EngagementId id;
     private TutorialId tutorialId;
     private UserId userId;
-    private PlaybackId playbackId;
-
-    //I use this constructor without playback ID for methods that only needs likes and so playbacks are not necessary
-    public Engagement(EngagementId id, TutorialId tutorialId, UserId userId) {
-        this.id = id;
-        this.tutorialId = tutorialId;
-        this.userId = userId;
-    }
 }
 
 
