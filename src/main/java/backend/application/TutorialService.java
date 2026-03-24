@@ -11,7 +11,6 @@ import backend.domain.video.Video;
 import backend.domain.video.VideoChapter;
 import backend.persistence.youtube.YouTubeClient;
 import backend.persistence.youtube.YouTubeVideoDetails;
-import org.checkerframework.checker.units.qual.C;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.Duration;
