@@ -15,4 +15,5 @@ public interface TutorialRepository {
     Optional<List<Tutorial>> getTutorialsByTheme(Theme theme);
 
     Optional<List<Tutorial>> getAllTutorialsByCreator(UserId creatorId);
+    Optional<List<Tutorial>> getTutorialsByTitle(String titlePart);
 }

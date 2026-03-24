@@ -11,6 +11,7 @@ import backend.domain.video.Video;
 import backend.domain.video.VideoChapter;
 import backend.persistence.youtube.YouTubeClient;
 import backend.persistence.youtube.YouTubeVideoDetails;
+import org.checkerframework.checker.units.qual.C;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.Duration;
@@ -52,9 +53,8 @@ public class TutorialService {
             return new SearchResponseDto(List.of(), null);
         }
 
-        List<Tutorial> tutorials = new ArrayList<>();
+        Set<Tutorial> tutorials = new LinkedHashSet<>();
         AIResultsDto rawAiResult = aiResults.getFirst();
-
         String aiUrl = normalizeUrl(rawAiResult.video());
 
         Tutorial aiTutorial = dbTutorialRepository.getTutorialByURL(aiUrl)
@@ -62,17 +62,19 @@ public class TutorialService {
 
         TutorialDto aiTutorialDto = TutorialDto.fromDomain(aiTutorial);
 
-        if (aiResults.size() >= 2) {
+        if (aiResults.size() > 2) { // if ai result is more than 2 results (2 excluded) then use ai results
                 for (AIResultsDto result : aiResults.subList(1, aiResults.size())) {
                     String url = normalizeUrl(result.video());
                     Optional<Tutorial> tutorial = dbTutorialRepository.getTutorialByURL(url);
                     tutorial.ifPresent(tutorials::add);
                 }
             }
-          else {
-
+          else { // if ai result is 1 or 2 results then use a db search (contains in title and then by theme)
             Theme theme = dbTutorialRepository.getTutorialByURL(aiUrl).map(Tutorial::getTheme).orElse(null);
-            tutorials = dbTutorialRepository.getTutorialsByTheme(theme).orElseThrow(() -> new NotFoundException("Tutorial not found"));
+            List<Tutorial> tutorialsByTheme = dbTutorialRepository.getTutorialsByTheme(theme).orElse(Collections.emptyList());
+            List<Tutorial> tutorialsByTitle = dbTutorialRepository.getTutorialsByTitle(query).orElse(Collections.emptyList());
+            tutorials.addAll(tutorialsByTitle);
+            tutorials.addAll(tutorialsByTheme);
         }
 
         List<TutorialDto> tutorialDtos = tutorials.stream().map(TutorialDto::fromDomain).toList();

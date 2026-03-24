@@ -52,4 +52,9 @@ public class DbTutorialRepository implements TutorialRepository {
     public Optional<List<Tutorial>> getAllTutorialsByCreator(UserId creatorId) {
         return jpaTutorialRepository.getAllByCreatorId(creatorId.id()).map(entities -> entities.stream().map(mapper::toDomain).collect(Collectors.toList()));
     }
+
+    @Override
+    public Optional<List<Tutorial>> getTutorialsByTitle(String titlePart) {
+        return jpaTutorialRepository.getAllByTitleContainingIgnoreCase(titlePart).map(entities -> entities.stream().map(mapper::toDomain).collect(Collectors.toList()));
+    }
 }
