@@ -43,16 +43,9 @@ public class EngagementService {
     public int getUserLikes(UserId userId) {
         return engagementRepository.countByUserId(userId);
     }
+
     //this gets amount of likes per tutorial
     public int getTutorialLikes(TutorialId tutorialId) {
         return engagementRepository.countByTutorialId(tutorialId);
     }
-    public int getTotalPlaybacksByTutorialId(TutorialId tutorialId){
-        return engagementRepository.getTotalPlaybacksByTutorialId(tutorialId);
-    }
-//TODO remove when i dont got time to fix it
-
-//    public void registerPlayback(TutorialId tId, UserId userId) {
-//        engagementRepository.registerPlayback(tId, userId);
-//    }
 }

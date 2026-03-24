@@ -14,4 +14,8 @@ public interface JpaTutorialRepository extends JpaRepository<@NonNull JpaTutoria
     Optional<JpaTutorialEntity> findByVideo_VideoUrl(String videoVideoUrl);
 
     Optional<List<JpaTutorialEntity>> findByTheme(Theme theme);
+
+    Optional<List<JpaTutorialEntity>> getAllByCreatorId(UUID creatorId);
+
+    Optional<List<JpaTutorialEntity>> getAllByTitleContainingIgnoreCase(String title);
 }

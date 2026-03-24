@@ -24,14 +24,12 @@ public class TutorialService {
     private final TutorialRepository dbTutorialRepository;
     private final YouTubeClient youTubeClient;
     private final UserService userService;
-    private final GoogleStorageService googleStorageService;
     private final AIservice aiService;
 
-    public TutorialService(TutorialRepository dbTutorialRepository, YouTubeClient youTubeClient, UserService userService, GoogleStorageService googleStorageService, AIservice aiService) {
+    public TutorialService(TutorialRepository dbTutorialRepository, YouTubeClient youTubeClient, UserService userService, AIservice aiService) {
         this.dbTutorialRepository = dbTutorialRepository;
         this.youTubeClient = youTubeClient;
         this.userService = userService;
-        this.googleStorageService = googleStorageService;
         this.aiService = aiService;
     }
 
@@ -54,9 +52,8 @@ public class TutorialService {
             return new SearchResponseDto(List.of(), null);
         }
 
-        List<Tutorial> tutorials = new ArrayList<>();
+        Set<Tutorial> tutorials = new LinkedHashSet<>();
         AIResultsDto rawAiResult = aiResults.getFirst();
-
         String aiUrl = normalizeUrl(rawAiResult.video());
 
         Tutorial aiTutorial = dbTutorialRepository.getTutorialByURL(aiUrl)
@@ -64,17 +61,19 @@ public class TutorialService {
 
         TutorialDto aiTutorialDto = TutorialDto.fromDomain(aiTutorial);
 
-        if (aiResults.size() >= 2) {
+        if (aiResults.size() > 2) { // if ai result is more than 2 results (2 excluded) then use ai results
                 for (AIResultsDto result : aiResults.subList(1, aiResults.size())) {
                     String url = normalizeUrl(result.video());
                     Optional<Tutorial> tutorial = dbTutorialRepository.getTutorialByURL(url);
                     tutorial.ifPresent(tutorials::add);
                 }
             }
-          else {
-
+          else { // if ai result is 1 or 2 results then use a db search (contains in title and then by theme)
             Theme theme = dbTutorialRepository.getTutorialByURL(aiUrl).map(Tutorial::getTheme).orElse(null);
-            tutorials = dbTutorialRepository.getTutorialsByTheme(theme).orElseThrow(() -> new NotFoundException("Tutorial not found"));
+            List<Tutorial> tutorialsByTheme = dbTutorialRepository.getTutorialsByTheme(theme).orElse(Collections.emptyList());
+            List<Tutorial> tutorialsByTitle = dbTutorialRepository.getTutorialsByTitle(query).orElse(Collections.emptyList());
+            tutorials.addAll(tutorialsByTitle);
+            tutorials.addAll(tutorialsByTheme);
         }
 
         List<TutorialDto> tutorialDtos = tutorials.stream().map(TutorialDto::fromDomain).toList();
@@ -124,14 +123,6 @@ public class TutorialService {
         return Arrays.asList(Theme.values());
     }
 
-    public SignedUrlDto getSignedUrl(UserId userId, String filename) {
-        User user = userService.getUser(userId).orElseThrow(() -> new NotFoundException("User Not Found With Id: " +  userId));
-        if(!user.is(Creator.class)){
-            throw new UserNotAllowedException("Failed to get SignedURL: User doesn't have Creator role.");
-        }
-        return googleStorageService.getSignedUrl(filename);
-    }
-
     public Tutorial addTutorial(UserId userId, NewTutorialDto dto) {
         User user = userService.getUser(userId).orElseThrow(() -> new NotFoundException("User Not Found With Id: " +  userId));
         Creator creator = user.as(Creator.class);
@@ -158,5 +149,16 @@ public class TutorialService {
 
     public Tutorial getTutorial(TutorialId tutorialId) {
         return dbTutorialRepository.getTutorial(tutorialId).orElseThrow(() -> new NotFoundException("Tutorial Not Found With Id: " +  tutorialId));
+    }
+
+    public List<Tutorial> getTutorialsByCreator(UserId userId) {
+        User user = userService.getUser(userId).orElseThrow(() -> new NotFoundException("User Not Found With Id: " +  userId));
+        Creator creator = user.as(Creator.class);
+
+        if (creator == null) {
+            throw new UserNotAllowedException("Failed to Get Tutorials: User doesn't have Creator role");
+        }
+
+        return dbTutorialRepository.getAllTutorialsByCreator(userId).orElseThrow(() ->  new NotFoundException("Tutorials Not Found By Creator Id: " +  userId));
     }
 }

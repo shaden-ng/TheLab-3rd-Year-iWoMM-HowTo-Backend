@@ -42,13 +42,6 @@ public class TutorialController {
         return ResponseEntity.ok(tutorialService.getAllThemes());
     }
 
-    @GetMapping("/signed-url")
-    public ResponseEntity<@NonNull SignedUrlDto> uploadVideo(@AuthenticationPrincipal Jwt jwt, @RequestParam String filename){
-        UserId userId = new UserId(UUID.fromString(jwt.getSubject()));
-        SignedUrlDto signedUrl = tutorialService.getSignedUrl(userId, filename);
-        return ResponseEntity.ok(signedUrl);
-    }
-
     @PostMapping
     public ResponseEntity<@NonNull TutorialDto> createTutorial(@AuthenticationPrincipal Jwt jwt, @RequestBody NewTutorialDto dto) {
         UserId userId = new UserId(UUID.fromString(jwt.getSubject()));
@@ -61,5 +54,15 @@ public class TutorialController {
         TutorialId tutorialId = new TutorialId(UUID.fromString(id));
         Tutorial tutorial = tutorialService.getTutorial(tutorialId);
         return ResponseEntity.ok(TutorialDto.fromDomain(tutorial));
+    }
+
+    @GetMapping("/mine")
+    public ResponseEntity<@NonNull List<TutorialDto>> getTutorialsByCreator(@AuthenticationPrincipal Jwt jwt){
+        UserId userId = new UserId(UUID.fromString(jwt.getSubject()));
+        List<Tutorial> tutorials = tutorialService.getTutorialsByCreator(userId);
+        List<TutorialDto> tutorialDtos = tutorials.stream()
+                .map(TutorialDto::fromDomain)
+                .toList();
+        return ResponseEntity.ok(tutorialDtos);
     }
 }

@@ -44,21 +44,4 @@ public class DbEngagementRepository implements EngagementRepository {
     public int countByUserId(UserId userId) {
         return jpaEngagementRepository.countByUserId(userId.id());
     }
-
-    @Override
-    public Integer getTotalPlaybacksByTutorialId(TutorialId tutorialId) {
-        return this.jpaEngagementRepository.countByTutorialIdAndPlaybackIdIsNotNull(tutorialId.id());
-    }
-    //TODO remove when not needing
-//    @Override
-//    public void registerPlayback(TutorialId tId, UserId userId) {
-//        JpaEngagementEntity playback = new JpaEngagementEntity(
-//                UUID.randomUUID(),
-//                tId.id(),
-//                userId.id(),
-//                UUID.randomUUID()        // playbackid
-//        );
-//
-//        jpaEngagementRepository.save(playback);
-//    }
 }
