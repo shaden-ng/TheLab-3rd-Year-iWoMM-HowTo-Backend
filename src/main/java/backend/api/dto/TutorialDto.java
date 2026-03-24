@@ -9,7 +9,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 @ValueObject
-public record TutorialDto(UUID id, UUID creatorId, String title, String description, String videoUrl, Theme theme, List<MaterialDto> materials, boolean isApproved) {
+public record TutorialDto(UUID id, UUID creatorId, String title, String description, String videoUrl, Theme theme, List<MaterialDto> materials, boolean isApproved, boolean isYoutubeVideo) {
     public static TutorialDto fromDomain(Tutorial tutorial) {
         return new TutorialDto(
                 tutorial.getId().id(),
@@ -22,7 +22,8 @@ public record TutorialDto(UUID id, UUID creatorId, String title, String descript
                         .stream()
                         .map(MaterialDto::fromDomain)
                         .collect(Collectors.toList()),
-                tutorial.isApproved()
+                tutorial.isApproved(),
+                tutorial.getVideo().isYoutubeVideo()
         );
     }
 }

@@ -65,7 +65,7 @@ VALUES ('00000000-0000-0000-0000-000000000001', 'Hoe maak ik een grasmaaier scho
         'https://www.youtube.com/watch?v=HLV3hJRCBLI', 'ELEKTRICITEIT'),
        ('00000000-0000-0000-0000-000000000022', 'Hoe vervang je een lichtschakelaar',
         'Lichtschakelaar kapot? Die kan je makkelijk zelf vervangen. Bekijk hier hoe je dat doet. ',
-        'https://www.youtube.com/watch?v=g5sc18BryA4', 'ELEKTRICITEIT'),
+        'https://www.youtube.com/watch?v=2ePDGgDq7Qg', 'ELEKTRICITEIT'),
        ('00000000-0000-0000-0000-000000000023', 'Schakelaar aansluiten',
         'Wil jij weten hoe je een lichtschakelaar aansluit van Jung?',
         'https://www.youtube.com/watch?v=6_1O5eoT7IU', 'ELEKTRICITEIT'),
@@ -76,42 +76,42 @@ VALUES ('00000000-0000-0000-0000-000000000001', 'Hoe maak ik een grasmaaier scho
         'Zelf een kast bouwen',
         'https://www.youtube.com/watch?v=NtUInM6Dbys', 'HUIS');
 
-INSERT INTO tutorials (tutorial_id, title, description, video_url, theme)
+INSERT INTO tutorials (tutorial_id, title, description, video_url, theme, creator_id)
 VALUES ('ff5f7f1c-5709-4aba-9c3f-d3a8a4a90ae7',
         'Zelf een band vervangen',
         'Zelf een band vervangen',
         'https://www.youtube.com/watch?v=QQ6DK9dQA74',
-        'AUTO'),
+        'AUTO', '55555555-5555-5555-5555-000000000000'),
 
        ('54e3e031-388a-4911-8854-8bb27ccbc47b',
         'Hoe wissel je een band',
         'Een lekke band onderweg is erg vervelend. Je kunt ons bellen voor hulp, maar als je het liever zelf wilt doen, geven we je een aantal tips om zelf je band te wisselen',
         'https://www.youtube.com/watch?v=dgPpA3nGd_k',
-        'AUTO'),
+        'AUTO', '55555555-5555-5555-5555-000000000000'),
 
        ('cb1f6953-1b6e-4d16-b8d0-ebd0516cebb0',
         'Een band wisselen? Zo doe je dat zelf!',
         'Is je band lek of versleten? In deze video laten we zien hoe je zelf een band wisselt.',
         'https://www.youtube.com/watch?v=U3DvEg-HmTs',
-        'AUTO'),
+        'AUTO', '55555555-5555-5555-5555-000000000000'),
 
        ('d1103789-27eb-42f5-802a-b7f093c1a326',
         'Achterband vervangen fiets met versnellingen',
         'Achterband vervangen fiets met versnellingen',
         'https://www.youtube.com/watch?v=zZCAcLI6iNg',
-        'ANDERE'),
+        'ANDERE', '55555555-5555-5555-5555-000000000000'),
 
        ('6b96265b-3430-4c3a-9375-7a750877ba34',
         'Snel en makkelijk een BUITENBAND fiets monteren!',
         'In deze video ga ik jullie binnen 1 minuut uitleggen hoe je een buitenband makkelijk kan monteren.',
         'https://www.youtube.com/watch?v=r5Oc1qdrB68',
-        'ANDERE'),
+        'ANDERE', '55555555-5555-5555-5555-000000000000'),
 
        ('66dcb0f9-d141-49ff-87e3-c0b39cccf38d',
         'Monteren Sprint kledingkast',
         'Kast installeren',
         'https://www.youtube.com/watch?v=Q51zRdMT5R4',
-        'HUIS');
+        'HUIS', '55555555-5555-5555-5555-000000000000');
 
 
 INSERT INTO tutorial_materials (tutorial_id, amount, item, url)
