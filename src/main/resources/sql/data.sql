@@ -65,7 +65,7 @@ VALUES ('00000000-0000-0000-0000-000000000001', 'Hoe maak ik een grasmaaier scho
         'https://www.youtube.com/watch?v=HLV3hJRCBLI', 'ELEKTRICITEIT'),
        ('00000000-0000-0000-0000-000000000022', 'Hoe vervang je een lichtschakelaar',
         'Lichtschakelaar kapot? Die kan je makkelijk zelf vervangen. Bekijk hier hoe je dat doet. ',
-        'https://www.youtube.com/watch?v=g5sc18BryA4', 'ELEKTRICITEIT'),
+        'https://www.youtube.com/watch?v=2ePDGgDq7Qg', 'ELEKTRICITEIT'),
        ('00000000-0000-0000-0000-000000000023', 'Schakelaar aansluiten',
         'Wil jij weten hoe je een lichtschakelaar aansluit van Jung?',
         'https://www.youtube.com/watch?v=6_1O5eoT7IU', 'ELEKTRICITEIT'),
