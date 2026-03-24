@@ -87,7 +87,7 @@ VALUES ('ff5f7f1c-5709-4aba-9c3f-d3a8a4a90ae7',
         'Hoe wissel je een band',
         'Een lekke band onderweg is erg vervelend. Je kunt ons bellen voor hulp, maar als je het liever zelf wilt doen, geven we je een aantal tips om zelf je band te wisselen',
         'https://www.youtube.com/watch?v=dgPpA3nGd_k',
-        'AUTO', '55555555-5555-5555-5555-000000000000'),
+        'AUTO', '22222222-2222-2222-2222-000000000000'),
 
        ('cb1f6953-1b6e-4d16-b8d0-ebd0516cebb0',
         'Een band wisselen? Zo doe je dat zelf!',
@@ -99,7 +99,7 @@ VALUES ('ff5f7f1c-5709-4aba-9c3f-d3a8a4a90ae7',
         'Achterband vervangen fiets met versnellingen',
         'Achterband vervangen fiets met versnellingen',
         'https://www.youtube.com/watch?v=zZCAcLI6iNg',
-        'ANDERE', '55555555-5555-5555-5555-000000000000'),
+        'ANDERE', '22222222-2222-2222-2222-000000000000'),
 
        ('6b96265b-3430-4c3a-9375-7a750877ba34',
         'Snel en makkelijk een BUITENBAND fiets monteren!',
@@ -277,23 +277,30 @@ VALUES ('00000000-0000-0000-0000-000000000003', 1, 'Reserve Wiel',
        ('ff5f7f1c-5709-4aba-9c3f-d3a8a4a90ae7', 1, 'Wielsleutel', ''),
        ('ff5f7f1c-5709-4aba-9c3f-d3a8a4a90ae7', 1, 'kirk', ''),
        ('54e3e031-388a-4911-8854-8bb27ccbc47b', 5, 'Dopjes', ''),
-       ('54e3e031-388a-4911-8854-8bb27ccbc47b', 1, 'Kruissleutel', 'https://www.gamma.be/nl/assortiment/carpoint-kruissleutel-d-889-17-19-21-22-mm/p/B054620'),
+       ('54e3e031-388a-4911-8854-8bb27ccbc47b', 1, 'Kruissleutel',
+        'https://www.gamma.be/nl/assortiment/carpoint-kruissleutel-d-889-17-19-21-22-mm/p/B054620'),
        ('54e3e031-388a-4911-8854-8bb27ccbc47b', 1, 'Krik', 'https://amzn.to/3Ko0pcy'),
-       ('cb1f6953-1b6e-4d16-b8d0-ebd0516cebb0', 1, 'Sleutel', 'https://www.gamma.be/nl/assortiment/carpoint-kruissleutel-d-889-17-19-21-22-mm/p/B054620'),
+       ('cb1f6953-1b6e-4d16-b8d0-ebd0516cebb0', 1, 'Sleutel',
+        'https://www.gamma.be/nl/assortiment/carpoint-kruissleutel-d-889-17-19-21-22-mm/p/B054620'),
        ('cb1f6953-1b6e-4d16-b8d0-ebd0516cebb0', 1, 'Krik', 'https://amzn.to/3Ko0pcy'),
-       ('6b96265b-3430-4c3a-9375-7a750877ba34', 1, 'Binnenband', 'https://www.beslist.be/p/schwalbe-binnenband-av17-28-inch-x-1-10-1-75-auto-ventiel-40mm/38000/4026495098502/'),
-       ('6b96265b-3430-4c3a-9375-7a750877ba34', 1, 'Buitenband', 'https://veloci.be/products/buitenband-set-solid-plus'),
-       ('6b96265b-3430-4c3a-9375-7a750877ba34', 1, 'Fietswiel', 'https://www.fietsonline.com/roland-voorwiel-24-x-1-75-vast-alu-v-profil-zwart-zink-spk.html'),
-       ('6b96265b-3430-4c3a-9375-7a750877ba34', 1, 'Pomp', 'https://www.decathlon.be/nl/p/voetpomp-fiets-900/344477/m8787650'),
-       ('66dcb0f9-d141-49ff-87e3-c0b39cccf38d', 1, 'Ikea kast set', 'https://www.ikea.com/be/nl/p/pax-basiselement-kledingkast-wit-80458207/');
+       ('6b96265b-3430-4c3a-9375-7a750877ba34', 1, 'Binnenband',
+        'https://www.beslist.be/p/schwalbe-binnenband-av17-28-inch-x-1-10-1-75-auto-ventiel-40mm/38000/4026495098502/'),
+       ('6b96265b-3430-4c3a-9375-7a750877ba34', 1, 'Buitenband',
+        'https://veloci.be/products/buitenband-set-solid-plus'),
+       ('6b96265b-3430-4c3a-9375-7a750877ba34', 1, 'Fietswiel',
+        'https://www.fietsonline.com/roland-voorwiel-24-x-1-75-vast-alu-v-profil-zwart-zink-spk.html'),
+       ('6b96265b-3430-4c3a-9375-7a750877ba34', 1, 'Pomp',
+        'https://www.decathlon.be/nl/p/voetpomp-fiets-900/344477/m8787650'),
+       ('66dcb0f9-d141-49ff-87e3-c0b39cccf38d', 1, 'Ikea kast set',
+        'https://www.ikea.com/be/nl/p/pax-basiselement-kledingkast-wit-80458207/');
 
 
 --insert users (just for testing not in keycloak)
 INSERT INTO users (id, email, first_name, last_name, profile_picture, username)
-VALUES ('11111111-1111-1111-1111-000000000000', 'abir@gmail.com', 'abir', 'user',
-        'https://t3.ftcdn.net/jpg/04/16/22/80/360_F_416228065_DiEbCnXVdExfMI8q6FfAmGqcHixYLHYP.jpg', 'UserAbir'),
-       ('22222222-2222-2222-2222-000000000000', 'shaden@gmail.com', 'shaden', 'user',
-        'https://t3.ftcdn.net/jpg/04/16/22/80/360_F_416228065_DiEbCnXVdExfMI8q6FfAmGqcHixYLHYP.jpg', 'UserShaden'),
+VALUES ('11111111-1111-1111-1111-000000000000', 'abir.belhadj@gmail.com', 'Abir', 'Belhadj',
+        'https://storage.googleapis.com/iwomm-howto/abir-profile-picture.jpg', 'ab1rb3lhadj'),
+       ('22222222-2222-2222-2222-000000000000', 'mark.ng@gmail.com', 'Mark', 'Ng',
+        'https://t3.ftcdn.net/jpg/04/16/22/80/360_F_416228065_DiEbCnXVdExfMI8q6FfAmGqcHixYLHYP.jpg', 'm4rk'),
        ('33333333-3333-3333-3333-000000000000', 'test@gmail.com', 'test', 'user',
         'https://t3.ftcdn.net/jpg/04/16/22/80/360_F_416228065_DiEbCnXVdExfMI8q6FfAmGqcHixYLHYP.jpg', 'test'),
        ('44444444-4444-4444-4444-000000000000', 'premium@gmail.com', 'test', 'Premium',
@@ -305,11 +312,38 @@ VALUES ('11111111-1111-1111-1111-000000000000', 'abir@gmail.com', 'abir', 'user'
 
 INSERT INTO user_roles (user_id, role_name)
 VALUES ('11111111-1111-1111-1111-000000000000', 'RegularUser'),
-       ('22222222-2222-2222-2222-000000000000', 'RegularUser'),
+       ('22222222-2222-2222-2222-000000000000', 'Creator'),
        ('33333333-3333-3333-3333-000000000000', 'RegularUser'),
        ('44444444-4444-4444-4444-000000000000', 'PremiumUser'),
        ('55555555-5555-5555-5555-000000000000', 'Creator'),
        ('66666666-6666-6666-6666-000000000000', 'Admin');
+
+INSERT INTO engagements (tutorial_like_id, tutorial_id)
+SELECT gen_random_uuid(),
+       '00000000-0000-0000-0000-000000000003'
+FROM generate_series(1, 2972);
+
+INSERT INTO engagements (tutorial_like_id, tutorial_id, user_id)
+SELECT gen_random_uuid(),
+       gen_random_uuid(),
+       '11111111-1111-1111-1111-000000000000'
+FROM generate_series(1, 426);
+
+INSERT INTO engagements (tutorial_like_id, tutorial_id, user_id)
+SELECT gen_random_uuid(),
+       gen_random_uuid(),
+       '22222222-2222-2222-2222-000000000000'
+FROM generate_series(1, 173);
+
+INSERT INTO playbacks (id, user_id)
+SELECT gen_random_uuid(),
+       '11111111-1111-1111-1111-000000000000'
+FROM generate_series(1, 245);
+
+INSERT INTO playbacks (id, user_id)
+SELECT gen_random_uuid(),
+       '22222222-2222-2222-2222-000000000000'
+FROM generate_series(1, 147);
 
 -- -- insert playbacks
 -- -- Seed playbacks for user Abir
