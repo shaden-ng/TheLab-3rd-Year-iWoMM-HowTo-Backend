@@ -163,6 +163,12 @@ public class TutorialService {
     }
 
     public List<Tutorial> getTutorialsByTheme(String theme) {
-        return dbTutorialRepository.getTutorialsByTheme(Theme.valueOf(theme)).orElseThrow(()-> new NotFoundException("Tutorials Not Found By Theme: " +  theme));
+        try {
+            return dbTutorialRepository
+                    .getTutorialsByTheme(Theme.valueOf(theme.toUpperCase()))
+                    .orElseThrow(() -> new NotFoundException("Tutorials Not Found By Theme: " + theme));
+        } catch (IllegalArgumentException e) {
+            throw new NotFoundException("Invalid theme: " + theme);
+        }
     }
 }
