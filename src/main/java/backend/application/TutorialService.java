@@ -161,4 +161,14 @@ public class TutorialService {
 
         return dbTutorialRepository.getAllTutorialsByCreator(userId).orElseThrow(() ->  new NotFoundException("Tutorials Not Found By Creator Id: " +  userId));
     }
+
+    public List<Tutorial> getTutorialsByTheme(String theme) {
+        try {
+            return dbTutorialRepository
+                    .getTutorialsByTheme(Theme.valueOf(theme.toUpperCase()))
+                    .orElseThrow(() -> new NotFoundException("Tutorials Not Found By Theme: " + theme));
+        } catch (IllegalArgumentException e) {
+            throw new NotFoundException("Invalid theme: " + theme);
+        }
+    }
 }
