@@ -65,4 +65,13 @@ public class TutorialController {
                 .toList();
         return ResponseEntity.ok(tutorialDtos);
     }
+
+    @GetMapping("/by-theme")
+    public ResponseEntity<@NonNull List<TutorialDto>> getTutorialsByTheme(@RequestParam String theme){
+        List<Tutorial> tutorialsByTheme = tutorialService.getTutorialsByTheme(theme);
+        List<TutorialDto> tutorialDtos = tutorialsByTheme.stream()
+                .map(TutorialDto::fromDomain)
+                .toList();
+        return ResponseEntity.ok(tutorialDtos);
+    }
 }
