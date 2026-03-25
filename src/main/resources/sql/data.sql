@@ -108,7 +108,7 @@ VALUES ('ff5f7f1c-5709-4aba-9c3f-d3a8a4a90ae7',
         'ANDERE', '55555555-5555-5555-5555-000000000000'),
 
        ('66dcb0f9-d141-49ff-87e3-c0b39cccf38d',
-        'Hoe monteer je een Sprint-kledingkast?'
+        'Hoe monteer je een Sprint-kledingkast?',
         'Kast installeren',
         'https://www.youtube.com/watch?v=Q51zRdMT5R4',
         'HUIS', '55555555-5555-5555-5555-000000000000');
