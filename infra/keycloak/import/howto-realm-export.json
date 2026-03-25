@@ -557,7 +557,7 @@
     },
     {
       "id": "11111111-1111-1111-1111-000000000000",
-      "username": "ab1rb3lhadj",
+      "username": "abir_belhadj",
       "firstName": "Abir",
       "lastName": "Belhadj",
       "email": "abir.belhadj@gmail.com",
@@ -567,7 +567,7 @@
       "credentials": [
         {
           "type": "password",
-          "value": "ab1rb3lhadj"
+          "value": "belhadj"
         }
       ],
       "realmRoles": [

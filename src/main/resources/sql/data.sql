@@ -99,7 +99,7 @@ VALUES ('ff5f7f1c-5709-4aba-9c3f-d3a8a4a90ae7',
         'Achterband vervangen fiets met versnellingen',
         'Achterband vervangen fiets met versnellingen',
         'https://www.youtube.com/watch?v=zZCAcLI6iNg',
-        'ANDERE', '22222222-2222-2222-2222-000000000000'),
+        'ANDERE', '55555555-5555-5555-5555-000000000000'),
 
        ('6b96265b-3430-4c3a-9375-7a750877ba34',
         'Snel en makkelijk een BUITENBAND fiets monteren!',
@@ -111,7 +111,7 @@ VALUES ('ff5f7f1c-5709-4aba-9c3f-d3a8a4a90ae7',
         'Monteren Sprint kledingkast',
         'Kast installeren',
         'https://www.youtube.com/watch?v=Q51zRdMT5R4',
-        'HUIS', '55555555-5555-5555-5555-000000000000');
+        'HUIS', '22222222-2222-2222-2222-000000000000');
 
 
 INSERT INTO tutorial_materials (tutorial_id, amount, item, url)
